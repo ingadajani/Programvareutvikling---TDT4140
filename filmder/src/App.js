@@ -1,52 +1,31 @@
-import logo from './logo.svg';
-import './App.css';
-import React from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { Login, Home, SignUp } from "./pages";
+import { useAuth } from "./contexts/AuthContext"; // Use AuthContext
 
-function UsernameInput() {
-  return (
-    <label>
-      Username:
-      <input type="text" name="username" />
-    </label>
-  );
-}
+function ProtectedRoute({ children }) {
+  const { userLoggedIn, loading } = useAuth(); 
 
-function PasswordInput() {
-  return (
-    <label>
-      Password:
-      <input type="password" name="password" />
-    </label>
-  );
-}
+  if (loading) return <div>Loading...</div>; 
 
-function LoginButton() {
-  return (
-    <input type="submit" value="Log in" />
-  );
-}
-
-function Login() {
-  return (
-    <div>
-      <UsernameInput />
-      <PasswordInput />
-      <LoginButton />
-    </div>
-  );
+  return userLoggedIn ? children : <Navigate to="/" />;
 }
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <h1>Filmder</h1>
-        <p>Login:</p>
-        <form>
-          <Login />
-        </form>
-      </header>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        {/* Public Login Page */}
+        <Route index element={<Login />} />
+
+        {/* Public Register Page*/}
+        <Route path="/sign-up" element={<SignUp />} />
+        
+        {/* Protected Home Page */}
+        <Route path="/home" element={<ProtectedRoute><Home /></ProtectedRoute>} />
+
+
+      </Routes>
+    </BrowserRouter>
   );
 }
 

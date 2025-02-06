@@ -1,6 +1,6 @@
-import { createUserWithEmailAndPassword } from "firebase/auth";
+import { createUserWithEmailAndPassword, updatePassword, signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "./firebase";
-import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from "firebase/auth";
+
 
 export const doCreateUserWithEmailAndPassword = async (email, password) => {
     //Creates a user with Firebase
@@ -15,3 +15,7 @@ export const doSignInWithEmailAndPassword = (email, password) => {
 export const doSignOut = () => {
     return auth.signOut();
 };
+
+export const doPasswordChange = (password) => {
+    return updatePassword(auth.currentUser, password)
+}
