@@ -22,7 +22,7 @@ const Login = () => {
                 await doCreateUserWithEmailAndPassword(email, password)
                 navigate("/login");
             } catch (error) {
-                setError('Invalid email or password');
+                setError('Error creating user');
             } finally {
                 setIsSigningIn(false);
             }
@@ -46,7 +46,7 @@ const Login = () => {
     return (
         <div className="container">
             <div className="header">
-                <div className="text">Register account</div>
+                <div className="text">Sign Up Account</div>
             </div>
             <form onSubmit={onSubmit}> {/* Form submission event */}
                 <div className="inputs">
@@ -74,9 +74,13 @@ const Login = () => {
                 </div>
                 {error && <div className="error">{error}</div>}
                 <div className="submit-container">
+                    <div className="submit" onClick={() => navigate("/")}>
+                        Return
+                    </div>
                     <div className="submit" onClick={onSubmit}>
                         Sign Up
                     </div>
+                    
                 </div>
             </form>
         </div>

@@ -77,7 +77,7 @@ const Login = () => {
                     <div className="submit" onClick={onSubmit}>
                         Log in
                     </div>
-                    <div className="register" onClick={() =>navigate("/")}>
+                    <div className="submit" onClick={() =>navigate("/sign-up")}>
                         Register
                     </div>
                 </div>
