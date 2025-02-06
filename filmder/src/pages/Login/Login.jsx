@@ -3,8 +3,9 @@ import "./Login.css"
 import lock_icon from "../../assets/lock.png"
 import email_icon from "../../assets/email.png"
 import { doSignInWithEmailAndPassword } from "../../firebase/auth"
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../contexts/AuthContext";
 
 
 const Login = () => {
@@ -13,6 +14,14 @@ const Login = () => {
     const [error, setError] = useState("");
     const [isSigningIn, setIsSigningIn] = useState(false);
     const navigate = useNavigate();
+    const { userLoggedIn } = useAuth();
+    
+
+    useEffect(() => {
+        if (userLoggedIn) {
+          navigate("/home"); // Redirect if already logged in
+        }
+      }, [userLoggedIn, navigate]);
 
     const onSubmit = async (e) => {
         e.preventDefault();
@@ -44,7 +53,7 @@ const Login = () => {
     };
 
     return (
-        <div className="container">
+        <div className="login-container">
             <div className="header">
                 <div className="text">Log in</div>
             </div>
