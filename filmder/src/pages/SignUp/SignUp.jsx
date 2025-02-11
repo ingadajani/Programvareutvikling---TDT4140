@@ -20,9 +20,18 @@ const Login = () => {
             setIsSigningIn(true)
             try {
                 await doCreateUserWithEmailAndPassword(email, password)
-                navigate("/login");
+                navigate("/home");
             } catch (error) {
-                setError('Error creating user');
+                let errorMessage = 'An error occurred. Please try again.';
+
+                if (error.code === 'auth/password-does-not-meet-requirements') {
+                    errorMessage = 'Password must contain at least one uppercase letter, one non-alphanumeric character, one special charachter, and be 6 characters long.';
+                } else if (error.code === 'auth/invalid-email') {
+                    errorMessage = 'The email address is not valid.';
+                } else if (error.code === 'auth/email-already-in-use') {
+                    errorMessage = 'This email address is already in use.';
+                }
+                setError(errorMessage);
             } finally {
                 setIsSigningIn(false);
             }
