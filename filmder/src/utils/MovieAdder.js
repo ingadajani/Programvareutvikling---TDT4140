@@ -41,4 +41,5 @@ async function addMovieToFirestore(movie) {
 
 
 
-  export { fetchPopularMovies, addMovieToFirestore };
+
+  export { fetchPopularMovies, addMovieToFirestore, importMoviesToFirestore };
