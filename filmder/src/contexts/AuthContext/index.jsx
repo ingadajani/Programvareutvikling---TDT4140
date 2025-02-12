@@ -1,4 +1,3 @@
-//code from: https://www.youtube.com/watch?v=WpIDez53SK4
 import React, { useContext, useState, useEffect } from "react";
 import {auth} from "../../firebase/firebase"
 import { onAuthStateChanged } from "firebase/auth";
