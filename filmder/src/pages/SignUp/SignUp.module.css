@@ -6,6 +6,7 @@
     background: #fff;
     padding-bottom: 30px;
 }
+
 .header {
     display: flex;
     justify-content: center;
@@ -54,20 +55,7 @@
     font-size: 19px;
 }
 
-.forgot-password{
-    
-    text-align: center;
-    margin-top: 50px;
-    color: #3f3e3e;
-    font-size: 19px;
-}
-
-.forgot-password span{
-    color: #007FFF;
-    cursor: pointer;
-}
-
-.submit-container {
+.submitContainer {
     display: flex;
     gap: 30px;
     margin: 60px auto;
@@ -95,4 +83,3 @@
     font-weight: 700;
     cursor: pointer;
 }
-

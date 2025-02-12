@@ -1,4 +1,4 @@
-import "./Login.css"
+import styles from"./Login.module.css"
 
 import lock_icon from "../../assets/lock.png"
 import email_icon from "../../assets/email.png"
@@ -53,13 +53,13 @@ const Login = () => {
     };
 
     return (
-        <div className="login-container">
-            <div className="header">
-                <div className="text">Log in</div>
+        <div className={styles.loginContainer}>
+            <div className={styles.header}>
+                <div className={styles.text}>Log in</div>
             </div>
             <form onSubmit={onSubmit}> {/* Form submission event */}
-                <div className="inputs">
-                    <div className="input">
+                <div className={styles.inputs}>
+                    <div className={styles.input}>
                         <img src={email_icon} alt="email" />
                         <input 
                             type="email" 
@@ -67,10 +67,9 @@ const Login = () => {
                             placeholder="Email" 
                             value={email} 
                             onChange={handleInputChange}
-                            
                         />
                     </div>
-                    <div className="input">
+                    <div className={styles.input}>
                         <img src={lock_icon} alt="password" />
                         <input 
                             type="password" 
@@ -81,12 +80,12 @@ const Login = () => {
                         />
                     </div>
                 </div>
-                {error && <div className="error">{error}</div>}
-                <div className="submit-container">
-                    <div className="submit" onClick={onSubmit}>
+                {error && <div className={styles.error}>{error}</div>}
+                <div className={styles.submitContainer}>
+                    <div className={styles.submit} onClick={onSubmit}>
                         Log in
                     </div>
-                    <div className="submit" onClick={() =>navigate("/sign-up")}>
+                    <div className={styles.submit} onClick={() => navigate("/sign-up")}>
                         Register
                     </div>
                 </div>
