@@ -1,4 +1,4 @@
-import "./SignUp.css"
+import styles from "./SignUp.module.css"
 
 import lock_icon from "../../assets/lock.png"
 import email_icon from "../../assets/email.png"
@@ -53,13 +53,13 @@ const Login = () => {
     };
 
     return (
-        <div className="container">
-            <div className="header">
-                <div className="text">Sign Up Account</div>
+        <div className={styles.container}>
+            <div className={styles.header}>
+                <div className={styles.text}>Sign Up Account</div>
             </div>
             <form onSubmit={onSubmit}> {/* Form submission event */}
-                <div className="inputs">
-                    <div className="input">
+                <div className={styles.inputs}>
+                    <div className={styles.input}>
                         <img src={email_icon} alt="email" />
                         <input 
                             type="email" 
@@ -70,7 +70,7 @@ const Login = () => {
                             
                         />
                     </div>
-                    <div className="input">
+                    <div className={styles.input}>
                         <img src={lock_icon} alt="password" />
                         <input 
                             type="password" 
@@ -81,12 +81,12 @@ const Login = () => {
                         />
                     </div>
                 </div>
-                {error && <div className="error">{error}</div>}
-                <div className="submit-container">
-                    <div className="submit" onClick={() => navigate("/")}>
+                {error && <div className={styles.error}>{error}</div>}
+                <div className={styles.submitContainer}>
+                    <div className={styles.submit} onClick={() => navigate("/")}>
                         Return
                     </div>
-                    <div className="submit" onClick={onSubmit}>
+                    <div className={styles.submit} onClick={onSubmit}>
                         Sign Up
                     </div>
                     

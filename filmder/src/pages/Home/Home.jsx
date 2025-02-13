@@ -1,30 +1,25 @@
-import "./Home.css"
-import { doSignOut } from "../../firebase/auth";
-import { useNavigate } from "react-router-dom";
+import styles from "./Home.module.css"
+import Banner from '../../components/Banner/Banner';
+import Filmcard from "../../components/Filmcard/Filmcard";
+
 
 export const Home = () => {
-    const navigate = useNavigate();
 
-    const onSubmit = async (e) => {
-            e.preventDefault();
-            try {
-                await doSignOut()
-                navigate("/login");
-            } catch (error) {
-                console.log(error)
-            } 
-        }
 
     return (
-        <div className="container">
-            <div className="header">
-                <div className="text">Home page</div>
-            </div>
-            <div className="submit-container">
-                <div className="submit" onClick={onSubmit}>
-                    Sign out
-                </div>
-            </div>
+        <div className={styles.container}>
+            <Banner />
+            <Filmcard poster="https://image.tmdb.org/t/p/w500/6zbKgwgaaCyyBXE4Sun4oWQfQmi.jpg" title="The Shawshank Redemption" genres="Drama" release_date="1994-09-23" rating="8.7" overview="Framed in the 1940s for..."/>
+            <Filmcard 
+            poster="https://image.tmdb.org/t/p/w500/6zbKgwgaaCyyBXE4Sun4oWQfQmi.jpg" 
+            title="The Shawshank Redemption" 
+            genres={["Drama", "Comedy"]} 
+            release_date="1994-09-23" 
+            rating="8.7" 
+            overview="Framed in the 1940s for..."/>
+    <Filmcard poster="https://image.tmdb.org/t/p/w500/6zbKgwgaaCyyBXE4Sun4oWQfQmi.jpg" title="The Shawshank Redemption" genres="Drama" release_date="1994-09-23" rating="8.7" overview="Framed in the 1940s for..."/>
+    <Filmcard poster="https://image.tmdb.org/t/p/w500/6zbKgwgaaCyyBXE4Sun4oWQfQmi.jpg" title="The Shawshank Redemption" genres="Drama" release_date="1994-09-23" rating="8.7" overview="Framed in the 1940s for..."/>
+    <Filmcard poster="https://image.tmdb.org/t/p/w500/6zbKgwgaaCyyBXE4Sun4oWQfQmi.jpg" title="The Shawshank Redemption" genres="Drama" release_date="1994-09-23" rating="8.7" overview="Framed in the 1940s for..."/>
         </div>
     )
 }

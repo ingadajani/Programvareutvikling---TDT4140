@@ -1,4 +1,4 @@
-.login-container {
+.loginContainer {
     display: flex;
     flex-direction: column;
     margin: auto;
@@ -54,20 +54,7 @@
     font-size: 19px;
 }
 
-.forgot-password{
-    
-    text-align: center;
-    margin-top: 50px;
-    color: #3f3e3e;
-    font-size: 19px;
-}
-
-.forgot-password span{
-    color: #007FFF;
-    cursor: pointer;
-}
-
-.submit-container {
+.submitContainer {
     display: flex;
     gap: 30px;
     margin: 60px auto;
@@ -96,3 +83,18 @@
     cursor: pointer;
 }
 
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  height: 100vh;
+  background: linear-gradient(#d900ff, #007FFF);
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
