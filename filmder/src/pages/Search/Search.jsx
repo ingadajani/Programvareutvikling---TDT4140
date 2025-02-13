@@ -7,7 +7,18 @@ const Search = () => {
   const [selectedGenres, setSelectedGenres] = useState([]);
   const [movies, setMovies] = useState([]);
 
-  const genres = ["Western", "Fantasy", "Sci-Fi", "Horror", "Comedy", "Drama"]; 
+  const genres = [
+    "Action", "Adventure", 
+    "Animation", "Comedy", 
+    "Crime", "Documentary", 
+    "Drama", "Family", 
+    "Fantasy", "History", 
+    "Horror", "Music", 
+    "Mystery", "Romance", 
+    "Science Fiction", 
+    "Thriller", "TV Movie", 
+    "War", "Western"
+  ];
 
   const handleGenreClick = (genre) => {
     setSelectedGenres((prevSelectedGenres) => {
@@ -20,23 +31,24 @@ const Search = () => {
   };
 
   const handleSearchByGenre = async () => {
+    setMovies([]); // Clear previous results before searching
+    
     if (selectedGenres.length === 0) {
-      setMovies([]);
       return;
     }
-
+  
     const moviesRef = collection(firestore, "movies");
     const q = query(moviesRef, where("genres", "array-contains-any", selectedGenres));
     const querySnapshot = await getDocs(q);
-
+  
     const results = querySnapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
-
+  
     // Filter movies to include only those that match ALL selected genres
     const filteredResults = results.filter((movie) =>
       selectedGenres.every((genre) => movie.genres.includes(genre))
     );
-
-    setMovies(filteredResults);
+  
+    setMovies(filteredResults); // Replace with new search results
   };
 
   return (
@@ -60,7 +72,7 @@ const Search = () => {
           movies.map((movie) => (
             <li key={movie.id} className={styles.movieItem}>
               <img
-                src={movie.poster} // Assuming the image URL is stored in the `imageUrl` field
+                src={movie.poster} 
                 alt={movie.title}
                 className={styles.movieImage}
               />
