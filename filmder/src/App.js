@@ -1,5 +1,5 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import { Login, Home, SignUp, NoPage, User } from "./pages";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router";
+import { Login, Home, SignUp, NoPage, Search, User } from "./pages";
 import { useAuth } from "./contexts/AuthContext"; // Use AuthContext
 
 function ProtectedRoute({ children }) {
@@ -23,10 +23,10 @@ function App() {
         {/* Protected Home Page */}
         <Route path="/home" element={<ProtectedRoute><Home /></ProtectedRoute>} />
 
-        {/* Protected User Page*/}
-        <Route path="/user" element={<ProtectedRoute><User /></ProtectedRoute>} />
+        {/* Protected Search Page*/}
+        <Route path="/search" element={<ProtectedRoute><Search /></ProtectedRoute>} />
 
-         {/* Protected Home Page */}
+         {/* 404*/}
         <Route path="*" element={<NoPage />} />
 
 

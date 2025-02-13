@@ -38,3 +38,10 @@
 .submit:hover {
     background-color: #ff1c3c;
 }
+
+.submit img {
+  width: 20px; 
+  height: 20px; 
+  object-fit: contain; 
+  margin-right: 8px;
+}

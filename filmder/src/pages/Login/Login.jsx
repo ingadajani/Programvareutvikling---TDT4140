@@ -4,7 +4,7 @@ import lock_icon from "../../assets/lock.png"
 import email_icon from "../../assets/email.png"
 import { doSignInWithEmailAndPassword } from "../../firebase/auth"
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { useAuth } from "../../contexts/AuthContext";
 
 

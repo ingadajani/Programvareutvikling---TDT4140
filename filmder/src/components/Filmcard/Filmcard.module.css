@@ -1,15 +1,16 @@
 .filmcard {
     width: 300px;
-    background-color: #ff5864; /* Tinder-rød/rosa */
+    background-color: #ff5864;
     color: white;
     border-radius: 15px;
     overflow: hidden;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
     transition: transform 0.3s ease-in-out;
+    margin: 50px;
 }
 
 .filmcard:hover {
-    transform: scale(1.05);
+    transform: scale(1.01);
 }
 
 .filmcard img {
@@ -21,20 +22,26 @@
 .filmcard .card-body {
     padding: 15px;
     background: white;
-    color: #333; /* Mørkere tekst for bedre lesbarhet */
+    color: #333;
     border-top-left-radius: 15px;
     border-top-right-radius: 15px;
 }
 
-.filmcard .card-title {
-    font-size: 22px;
+.filmcard .cardTitle {
+    font-size: 20px;
     font-weight: bold;
     margin-bottom: 10px;
+    max-width: 280px;
+    padding-left: 10px;
+    border-bottom: 1px solid #ddd;
 }
 
-.filmcard .card-text {
+.filmcard .cardText {
     font-size: 14px;
-    color: #555; /* Mørk grå for bedre kontrast */
+    color: #555;
+    max-width: 280px;
+    padding-left: 10px; 
+    padding-bottom: 10px;
 }
 
 .error, .loading {
