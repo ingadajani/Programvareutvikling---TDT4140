@@ -1,5 +1,5 @@
 import { initializeApp } from "firebase/app";
-import { getFirestore, initializeFirestore } from "@firebase/firestore"
+import { getFirestore, initializeFirestore, doc, getDoc } from "@firebase/firestore"
 import { getAuth } from "firebase/auth";
 
 const firebaseConfig = {
@@ -17,4 +17,4 @@ const app = initializeApp(firebaseConfig);
 const firestore = getFirestore(app)
 const auth = getAuth(app)
 
-export {app, firestore, auth}
+export {app, firestore, doc, getDoc, auth}
