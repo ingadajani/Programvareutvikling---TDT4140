@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router";
 import { Login, Home, SignUp, NoPage, Search } from "./pages";
 import { useAuth } from "./contexts/AuthContext"; // Use AuthContext
 

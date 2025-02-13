@@ -1,6 +1,6 @@
 import React from 'react';
 import styles from './Banner.module.css';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router';
 import { doSignOut } from "../../firebase/auth";
 import search_icon from "../../assets/search.png"
 
