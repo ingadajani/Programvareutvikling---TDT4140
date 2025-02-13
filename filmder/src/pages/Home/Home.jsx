@@ -9,6 +9,7 @@ export const Home = () => {
     return (
         <div className={styles.container}>
             <Banner />
+            <h1> Hei</h1>
             <Filmcard filmId="0E1PKd54lyVaTqwTtS4C" />
         </div>
     )
