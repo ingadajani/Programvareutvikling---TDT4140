@@ -1,13 +1,22 @@
 import { useState, useEffect } from "react";
 import { auth, firestore } from "../../firebase/firebase";
 import { doc, setDoc, getDoc } from "firebase/firestore";
+import styles from "./User.module.css";
+import Banner from "../../components/Banner/Banner";
+
+const genres = [
+  "Action", "Adventure", "Animation", "Comedy", 
+  "Crime", "Documentary", "Drama", "Family", 
+  "Fantasy", "History", "Horror", "Music", 
+  "Mystery", "Romance", "Science Fiction", 
+  "Thriller", "TV Movie", "War", "Western"
+];
 
 const User = () => {
   const [user, setUser] = useState(null);
-  const [formData, setFormData] = useState({ name: "", phone: ""});
+  const [formData, setFormData] = useState({ name: "", phone: "", genres: [] });
 
   useEffect(() => {
-    // Get authenticated user
     const currentUser = auth.currentUser;
     if (currentUser) {
       setUser(currentUser);
@@ -18,13 +27,28 @@ const User = () => {
   const fetchUserData = async (uid) => {
     const docRef = doc(firestore, "users", uid);
     const docSnap = await getDoc(docRef);
+    
     if (docSnap.exists()) {
-      setFormData(docSnap.data());
+      const userData = docSnap.data();
+      setFormData({
+        name: userData.name || "", 
+        phone: userData.phone || "", 
+        genres: userData.genres || []  // ✅ Default to empty array if missing
+      });
     }
   };
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleGenreClick = (genre) => {
+    setFormData((prevData) => ({
+      ...prevData,
+      genres: prevData.genres.includes(genre)
+        ? prevData.genres.filter((g) => g !== genre) // Remove if already selected
+        : [...prevData.genres, genre] // Add if not selected
+    }));
   };
 
   const handleSubmit = async (e) => {
@@ -33,7 +57,7 @@ const User = () => {
 
     try {
       await setDoc(doc(firestore, "users", user.uid), {
-        email: user.email, 
+        email: user.email,
         ...formData
       });
       alert("Profile saved successfully!");
@@ -43,14 +67,46 @@ const User = () => {
   };
 
   return (
-    <div className="max-w-lg mx-auto p-6 bg-white rounded-lg shadow-md">
-      <h2 className="text-xl font-semibold mb-4">User Profile</h2>
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <input type="text" name="name" value={formData.name} onChange={handleChange}
-          placeholder="Full Name" className="w-full p-2 border rounded" required />
-        <input type="tel" name="phone" value={formData.phone} onChange={handleChange}
-          placeholder="Phone Number" className="w-full p-2 border rounded" required />
-        <button type="submit" className="w-full bg-blue-500 text-white py-2 rounded">Save</button>
+    <div className={styles.container}>
+      <Banner></Banner>
+      <h2 className={styles.title}>User Profile</h2>
+      <form onSubmit={handleSubmit} className={styles.form}>
+        <input
+          type="text"
+          name="name"
+          value={formData.name}
+          onChange={handleChange}
+          placeholder="Full Name"
+          className={styles.input}
+          required
+        />
+        <input
+          type="tel"
+          name="phone"
+          value={formData.phone}
+          onChange={handleChange}
+          placeholder="Phone Number"
+          className={styles.input}
+          required
+        />
+        <h3>Preferred Genres</h3>
+        {/* Genre Selection */}
+        <div className={styles.genreButtons}>
+          {genres.map((genre) => (
+            <button
+              key={genre}
+              type="button"
+              onClick={() => handleGenreClick(genre)}
+              className={formData.genres.includes(genre) ? styles.active : ""}
+            >
+              {genre}
+            </button>
+          ))}
+        </div>
+
+        <button type="submit" className={styles.button}>
+          Save
+        </button>
       </form>
     </div>
   );

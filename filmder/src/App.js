@@ -26,6 +26,9 @@ function App() {
         {/* Protected Search Page*/}
         <Route path="/search" element={<ProtectedRoute><Search /></ProtectedRoute>} />
 
+        {/* Protected User Page*/}
+        <Route path="/user" element={<ProtectedRoute><User /></ProtectedRoute>} />
+
          {/* 404*/}
         <Route path="*" element={<NoPage />} />
 

@@ -11,7 +11,8 @@ const Banner = () => {
     const pageTitles = {
         "/home": "Home",
         "/search": "Search",
-    }
+        "/user": "User"
+    };
 
     const pageTitle = pageTitles[location.pathname] || "Filmder";
 
@@ -36,6 +37,10 @@ const Banner = () => {
             <div className={styles.submit} onClick={() => navigate("/Home")}>
                                 Home
             </div>
+            <div className={styles.submit} onClick={() => navigate("/user")}>
+                                User
+            </div>
+
             <div className={styles.submit} onClick={onSubmit}>
                     
                     Sign out

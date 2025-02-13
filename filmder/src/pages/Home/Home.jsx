@@ -1,5 +1,6 @@
 import styles from "./Home.module.css"
 import Banner from '../../components/Banner/Banner';
+import Filmcard from "../../components/Filmcard/Filmcard";
 
 
 
