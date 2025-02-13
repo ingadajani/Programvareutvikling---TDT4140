@@ -1,0 +1,21 @@
+.genreButtons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  
+  .genreButtons button {
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  
+  .genreButtons button.active {
+    background-color: #4CAF50;
+    color: white;
+  }
+  
+  .searchContainer {
+    padding: 20px;
+  }

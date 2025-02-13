@@ -1,5 +1,6 @@
 import styles from "./Home.module.css"
 import Banner from '../../components/Banner/Banner';
+import PopMovies from "../../components/Banner/PopMovie";
 
 export const Home = () => {
 

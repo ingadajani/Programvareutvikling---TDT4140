@@ -33,6 +33,9 @@ const Banner = () => {
                                 <img src={search_icon} alt="search" />
                                 Search
             </div>
+            <div className={styles.submit} onClick={() => navigate("/Home")}>
+                                Home
+            </div>
             <div className={styles.submit} onClick={onSubmit}>
                     
                     Sign out
