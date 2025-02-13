@@ -10,8 +10,8 @@ const Filmcard = ({poster, title, genres, release_date, rating, overview}) => {
         <Card className={styles.filmcard}>
             <Card.Img variant="top" src={poster} alt={title}/>
             <Card.Body>
-                <Card.Title>{title}</Card.Title>
-                <Card.Text>
+                <Card.Title className={styles.cardTitle}>{title}</Card.Title>
+                <Card.Text className={styles.cardText}>
                     Genres: {genreList.join(", ")}<br/>
                     Release Date: {release_date}<br/>
                     Rating: {rating}<br/>
