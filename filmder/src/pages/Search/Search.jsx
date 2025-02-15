@@ -3,7 +3,7 @@ import styles from './Search.module.css';
 import Banner from '../../components/Banner/Banner';
 import Filmcard from '../../components/Filmcard/Filmcard';
 import { firestore, collection, query, where, getDocs } from '../../firebase/firebase';
-import { useNavigate } from 'react-router-dom'; // Import useNavigate
+import { useNavigate } from 'react-router'; // Import useNavigate
 
 const Search = () => {
   const [selectedGenres, setSelectedGenres] = useState([]);

@@ -9,6 +9,7 @@ import {
   getDoc,
   onSnapshot,
   enableIndexedDbPersistence,
+  limit,
 } from 'firebase/firestore';
 import { getAuth } from 'firebase/auth';
 
@@ -44,4 +45,4 @@ enableIndexedDbPersistence(firestore).catch((err) => {
 // Initialize Firebase Auth
 const auth = getAuth(app);
 
-export { app, firestore, collection, auth, query, where, getDocs, onSnapshot, doc, getDoc };
+export { app, firestore, collection, auth, query, where, getDocs, onSnapshot, doc, getDoc , limit};
