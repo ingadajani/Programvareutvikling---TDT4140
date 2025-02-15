@@ -3,6 +3,7 @@ import Banner from '../../components/Banner/Banner';
 import Filmcard from "../../components/Filmcard/Filmcard";
 
 
+
 export const Home = () => {
 
 
