@@ -1,5 +1,5 @@
 import { initializeApp } from "firebase/app";
-import { getFirestore, collection, query, where, getDocs } from "@firebase/firestore"
+import { getFirestore, collection, query, where, getDocs, onSnapshot, enableIndexedDbPersistence } from "firebase/firestore";
 import { getAuth } from "firebase/auth";
 
 const firebaseConfig = {
@@ -14,8 +14,25 @@ const firebaseConfig = {
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
-const firestore = getFirestore(app)
-const auth = getAuth(app)
 
+// Get Firestore instance
+const firestore = getFirestore(app);
 
-export {app, firestore, collection, auth, query, where, getDocs}
+// Enable IndexedDB persistence (for offline caching)
+enableIndexedDbPersistence(firestore)
+  .catch((err) => {
+    if (err.code === 'failed-precondition') {
+      // Multiple tabs open; persistence can only be enabled in one tab
+      console.log("Persistence failed due to multiple open tabs");
+    } else if (err.code === 'unimplemented') {
+      // Browser does not support persistence
+      console.log("Persistence is not available in this browser");
+    }
+  });
+
+// Function to fetch movies from cache or network
+
+// Initialize Firebase Auth
+const auth = getAuth(app);
+
+export { app, firestore, collection, auth, query, where, getDocs, onSnapshot };

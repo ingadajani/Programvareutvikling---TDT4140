@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { auth, firestore } from "../../firebase/firebase";
-import { doc, setDoc, getDoc } from "firebase/firestore";
+import { doc, onSnapshot, setDoc } from "firebase/firestore";
 import styles from "./User.module.css";
 import Banner from "../../components/Banner/Banner";
 
@@ -20,23 +20,22 @@ const User = () => {
     const currentUser = auth.currentUser;
     if (currentUser) {
       setUser(currentUser);
-      fetchUserData(currentUser.uid);
+      const docRef = doc(firestore, "users", currentUser.uid);
+      const unsubscribe = onSnapshot(docRef, (docSnap) => {
+        if (docSnap.exists()) {
+          const userData = docSnap.data();
+          setFormData({
+            name: userData.name || "",
+            phone: userData.phone || "",
+            genres: userData.genres || []  // Default to empty array if missing
+          });
+        }
+      });
+
+      // Cleanup on component unmount
+      return () => unsubscribe();
     }
   }, []);
-
-  const fetchUserData = async (uid) => {
-    const docRef = doc(firestore, "users", uid);
-    const docSnap = await getDoc(docRef);
-    
-    if (docSnap.exists()) {
-      const userData = docSnap.data();
-      setFormData({
-        name: userData.name || "", 
-        phone: userData.phone || "", 
-        genres: userData.genres || []  // ✅ Default to empty array if missing
-      });
-    }
-  };
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
