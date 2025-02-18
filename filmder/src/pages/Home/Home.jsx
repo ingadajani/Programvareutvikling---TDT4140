@@ -1,10 +1,10 @@
-import React, { useEffect, useState, useCallback } from "react";
-import { firestore, auth, collection, query, where, getDocs, doc, getDoc, limit } from "../../firebase/firebase";
-import { getDocsFromCache } from "firebase/firestore";
-import styles from "./Home.module.css";
-import Banner from "../../components/Banner/Banner";
-import Filmcard from "../../components/Filmcard/Filmcard";
-import { useNavigate } from "react-router";
+import React, { useEffect, useState, useCallback } from 'react';
+import { firestore, auth, collection, query, where, getDocs, doc, getDoc, limit } from '../../firebase/firebase';
+import { getDocsFromCache } from 'firebase/firestore';
+import styles from './Home.module.css';
+import Banner from '../../components/Banner/Banner';
+import Filmcard from '../../components/Filmcard/Filmcard';
+import { useNavigate } from 'react-router';
 
 const Home = () => {
   const [user, setUser] = useState(null);
@@ -34,13 +34,13 @@ const Home = () => {
     const fetchGenres = async () => {
       if (user) {
         try {
-          const userDocRef = doc(firestore, "users", user.uid);
+          const userDocRef = doc(firestore, 'users', user.uid);
           const userDoc = await getDoc(userDocRef);
           if (userDoc.exists()) {
             setUserGenres(userDoc.data().genres || []);
           }
         } catch (error) {
-          console.error("Error fetching genres:", error);
+          console.error('Error fetching genres:', error);
         }
       }
     };
@@ -65,9 +65,9 @@ const Home = () => {
       const filteredMovies = shuffledMovies.filter((movie) => !previousMovieIds.includes(movie.id));
       // If there are at least 8 new movies, use them; otherwise fall back to the full shuffled list.
       const finalMovies = filteredMovies.length >= 8 ? filteredMovies.slice(0, 8) : shuffledMovies.slice(0, 8);
-      
+
       // Save the new batch in localStorage.
-      localStorage.setItem("cachedMovies", JSON.stringify(finalMovies));
+      localStorage.setItem('cachedMovies', JSON.stringify(finalMovies));
       setPendingMovies(finalMovies);
     },
     [previousMovieIds]
@@ -77,29 +77,29 @@ const Home = () => {
   const fetchMovies = useCallback(async () => {
     setLoading(true);
 
-    let movieQuery = collection(firestore, "movies");
+    let movieQuery = collection(firestore, 'movies');
     if (userGenres.length > 0) {
-      movieQuery = query(movieQuery, where("genres", "array-contains-any", userGenres));
+      movieQuery = query(movieQuery, where('genres', 'array-contains-any', userGenres));
     }
     movieQuery = query(movieQuery, limit(100));
 
     try {
       const snapshot = await getDocsFromCache(movieQuery);
       if (snapshot.empty) {
-        console.log("No cached data, fetching from Firestore...");
+        console.log('No cached data, fetching from Firestore...');
         const freshSnapshot = await getDocs(movieQuery);
         handleMovieData(freshSnapshot);
       } else {
-        console.log("Loaded from cache!");
+        console.log('Loaded from cache!');
         handleMovieData(snapshot);
       }
     } catch (error) {
-      console.error("Error fetching movies:", error);
+      console.error('Error fetching movies:', error);
       try {
         const freshSnapshot = await getDocs(movieQuery);
         handleMovieData(freshSnapshot);
       } catch (networkError) {
-        console.error("Network error fetching movies:", networkError);
+        console.error('Network error fetching movies:', networkError);
       }
     } finally {
       setLoading(false);
@@ -117,7 +117,7 @@ const Home = () => {
 
   // On component mount, load cached movies if available; otherwise, fetch movies.
   useEffect(() => {
-    const cached = localStorage.getItem("cachedMovies");
+    const cached = localStorage.getItem('cachedMovies');
     if (cached) {
       setMovies(JSON.parse(cached));
     } else {
@@ -127,7 +127,7 @@ const Home = () => {
 
   // Refresh movies by clearing the cache and fetching a new batch.
   const refreshMovies = async () => {
-    localStorage.removeItem("cachedMovies");
+    localStorage.removeItem('cachedMovies');
     await fetchMovies();
   };
 
