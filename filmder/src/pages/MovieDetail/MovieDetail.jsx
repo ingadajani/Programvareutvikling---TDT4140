@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { firestore, collection, query, getDocs, where } from '../../firebase/firebase';
 import styles from './MovieDetail.module.css'; // Import the CSS Module
 import Banner from '../../components/Banner/Banner';
