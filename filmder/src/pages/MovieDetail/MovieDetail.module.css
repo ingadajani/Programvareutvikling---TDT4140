@@ -1,0 +1,88 @@
+/* MovieDetail.module.css */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: 'Arial', sans-serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  height: 100vh;
+}
+
+.movieHeader {
+  width: 100%;
+  margin-bottom: 20px;
+  padding-top: 70px;
+  text-align: center;
+}
+
+.movieHeader h1 {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin: 0;
+}
+
+.moviePoster {
+  width: 300px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.moviePoster img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.movieInfo {
+  max-width: 800px;
+  margin-left: 20px;
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.movieInfo p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin: 10px 0;
+}
+
+.movieInfo .genres {
+  font-weight: bold;
+  color: #3a3a3a;
+}
+
+.movieInfo .rating {
+  font-weight: bold;
+  color: #f39c12;
+}
+
+.movieInfo .releaseDate {
+  font-weight: normal;
+  color: #7f8c8d;
+}
+
+.movieOverview {
+  font-size: 1.2rem;
+  margin-top: 20px;
+  color: #34495e;
+}
+
+.movieButton {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #3498db;
+  color: #fff;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 1.1rem;
+  margin-top: 20px;
+}
+
+.movieButton:hover {
+  background-color: #2980b9;
+  transition: background-color 0.3s ease;
+}

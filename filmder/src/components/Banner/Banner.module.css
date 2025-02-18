@@ -18,6 +18,24 @@
     align-items: center;
 }
 
+.navigate {
+    cursor: pointer;
+    background-color: rgba(101, 101, 101, 0.756);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    width: 98%;
+    position: fixed;
+}
+
 .text {
     width: 200px;
     overflow: hidden;
@@ -39,9 +57,9 @@
     background-color: #ff1c3c;
 }
 
-.submit img {
-  width: 20px; 
-  height: 20px; 
+.navigate img {
+  width: 17px; 
+  height: 17px; 
   object-fit: contain; 
   margin-right: 8px;
 }
