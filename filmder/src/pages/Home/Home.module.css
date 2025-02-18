@@ -13,7 +13,7 @@
 }
 
 .refreshButton {
-  background-color: #007bff;
+  background-color: #8c00f7;
   color: white;
   border: none;
   padding: 10px 20px;
@@ -25,7 +25,7 @@
 }
 
 .refreshButton:hover {
-  background-color: #0056b3;
+  background-color: #7107c3;
 }
 
 .moviesList {
