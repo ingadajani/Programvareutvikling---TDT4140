@@ -11,8 +11,6 @@ function ProtectedRoute({ children }) {
 /*
 This component is a wrapper for the routes that require the user to be logged in. 
 It checks if the user is logged in and if not, it redirects the user to the login page.
-If the user is logged in, it renders the children prop, 
-which is the route that requires the user to be logged in.
 */
 function AppRouter() {
   return (
