@@ -88,7 +88,10 @@ const User = () => {
           className={styles.input}
           required
         />
-        <h3>Preferred Genres</h3>
+        <div className={styles.prefferedGenres}>
+          <h3>Preferred Genres</h3>
+        </div>
+        
         {/* Genre Selection */}
         <div className={styles.genreButtons}>
           {genres.map((genre) => (

@@ -1,0 +1,31 @@
+/*PageWide CSS*/
+
+/*color palette*/
+:root {
+    --primary: #9000ff;
+    --primary-dark: #7107c3;
+    --secondary: rgba(101, 101, 101, 0.756);
+    --secondary-dark: rgb(73, 72, 72);
+    --tertiary: #ff4b5c;
+    --tertiary-dark: #ff1c3c;
+    --error: #ff0000;
+    --dark: #000000;
+    --light: #FFFFFF;
+    --background: #000000e1;
+  }
+  
+  /*global styles*/
+  * {
+    box-sizing: border-box;
+  }
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+      'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    height: 100%;
+    background: var(--background);
+  }

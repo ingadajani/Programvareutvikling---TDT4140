@@ -55,7 +55,7 @@ const Login = () => {
     return (
         <div className={styles.loginContainer}>
             <div className={styles.header}>
-                <div className={styles.text}>Log in</div>
+                <div className={styles.text}>Welcome to Filmder</div>
             </div>
             <form onSubmit={onSubmit}> {/* Form submission event */}
                 <div className={styles.inputs}>

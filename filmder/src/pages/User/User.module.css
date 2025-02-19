@@ -3,7 +3,7 @@
     max-width: 32rem;
     margin: 0 auto;
     padding: 1.5rem;
-    background-color: white;
+    background-color: var(--secondary);
     border-radius: 0.5rem;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     margin-top: 80px;
@@ -13,12 +13,20 @@
     font-size: 1.25rem;
     font-weight: 600;
     margin-bottom: 1rem;
+    color: var(--light);
   }
   
   .form {
     display: flex;
     flex-direction: column;
     gap: 1rem;
+  }
+
+  .prefferedGenres {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    color: var(--light);
   }
   
   .input {
@@ -45,13 +53,13 @@
   }
   
   .genreButtons button.active {
-    background-color: #4CAF50;
-    color: white;
+    background-color: var(--primary);
+    color: var(--light);
   }
   
   .button {
     width: 100%;
-    background-color: #3b82f6;
+    background-color: var(--primary);
     color: white;
     padding: 0.5rem;
     border-radius: 0.25rem;
@@ -60,6 +68,6 @@
   }
   
   .button:hover {
-    background-color: #2563eb;
+    background-color: var(--primary-dark);
   }
   

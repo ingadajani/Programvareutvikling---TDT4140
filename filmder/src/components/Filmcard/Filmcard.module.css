@@ -22,8 +22,8 @@
 
 .card-body {
   padding: 15px;
-  background: white;
-  color: #333;
+  background: var(--light);
+  color: var(--secondary);
   border-top-left-radius: 15px;
   border-top-right-radius: 15px;
 }
@@ -34,7 +34,7 @@
   margin-bottom: 10px;
   max-width: 280px;
   padding-left: 10px;
-  border-bottom: 1px solid #c300ff;
+  border-bottom: 1px solid var(--primary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

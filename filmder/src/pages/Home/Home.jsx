@@ -146,10 +146,9 @@ const Home = () => {
         {loading && movies.length === 0 ? (
           <p>Loading movies...</p>
         ) : movies.length > 0 ? (
-          movies.map((movie) => (
-            <div key={movie.id} onClick={() => handleMovieClick(movie.id)}>
+          movies.map((movie, index) => (
+            <div key={`${movie.id}-${index}`} onClick={() => handleMovieClick(movie.id)}>
               <Filmcard
-                key={movie.id}
                 poster={movie.poster}
                 title={movie.title}
                 genres={movie.genres}
