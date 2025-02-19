@@ -1,100 +1,88 @@
 .container {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    width: 100%;
-    box-sizing: border-box;
-    margin-top: 70px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 70px;
 }
 .header {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 9px;
-    width: 100%;
-    margin-top: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  margin-top: 30px;
 }
 
 .text {
-    color: #007FFF;
-    font-size: 48px;
-    font-weight: 700;
+  color: var(--primary);
+  font-size: 48px;
+  font-weight: 700;
 }
 
 .inputs {
-    margin-top: 55px;
-    display: flex;
-    flex-direction: column;
-    gap: 25px;
+  margin-top: 55px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
 }
 
 .input {
-    display: flex;
-    align-items: center;
-    margin: auto;
-    width: 480px;
-    height: 80px;
-    background: #eaeaea;
-    border-radius: 6px;
+  display: flex;
+  align-items: center;
+  margin: auto;
+  width: 480px;
+  height: 80px;
+  background: var(--light);
+  border-radius: 6px;
 }
 
 .input img {
-    width: 30px;
-    height: auto;
-    margin:0px 30px ;
+  width: 30px;
+  height: auto;
+  margin: 0px 30px;
 }
 
 .input input {
-    height: 50px;
-    width: 400;
-    background: transparent;
-    border: none;
-    outline: none;
-    color: #3f3e3e;
-    font-size: 19px;
+  height: 50px;
+  width: 400;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #3f3e3e;
+  font-size: 19px;
 }
 
 .submitContainer {
-    display: flex;
-    gap: 30px;
-    margin: 60px auto;
-    justify-content: center;
+  display: flex;
+  gap: 30px;
+  margin: 60px auto;
+  justify-content: center;
 }
 
 .error {
-    display: flex;
-    justify-content: center;
-    color: red;
-    font-size: 19px;
-    padding-top: 20px;
+  display: flex;
+  justify-content: center;
+  color: red;
+  font-size: 19px;
+  padding-top: 20px;
 }
 
 .submit {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 220px;
-    height: 59px;
-    color: #fff;
-    background-color: #007FFF;
-    border-radius: 50px;
-    font-size: 19px;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  height: 100%;
-  background: #000000e1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 220px;
+  height: 59px;
+  color: var(--light);
+  background-color: var(--primary);
+  border-radius: 50px;
+  font-size: 19px;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
 }

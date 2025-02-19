@@ -12,6 +12,7 @@ export const protectedRoutes = [
 //For when user is not logged in
 export const publicRoutes = [
   { path: '/', element: <Login /> },
+  {path : '/login', element: <Login />},
   { path: '/sign-up', element: <SignUp /> },
 ];
 //For when user tries to access a page that doesn't exist

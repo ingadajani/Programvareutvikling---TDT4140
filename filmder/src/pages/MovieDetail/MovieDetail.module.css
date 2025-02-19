@@ -16,6 +16,7 @@
   margin-bottom: 20px;
   padding-top: 70px;
   text-align: center;
+  color: var(--light);
 }
 
 .movieHeader h1 {
@@ -38,7 +39,7 @@
 .movieInfo {
   max-width: 800px;
   margin-left: 20px;
-  background-color: white;
+  background-color: var(--secondary);
   padding: 20px;
   border-radius: 8px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
@@ -48,11 +49,12 @@
   font-size: 1.1rem;
   line-height: 1.6;
   margin: 10px 0;
+  color: var(--light);
 }
 
 .movieInfo .genres {
   font-weight: bold;
-  color: #3a3a3a;
+  color: var(--tertiary);
 }
 
 .movieInfo .rating {
@@ -74,15 +76,17 @@
 .movieButton {
   display: inline-block;
   padding: 10px 20px;
-  background-color: #3498db;
-  color: #fff;
+  background-color: var(--primary);
+  color: var(--light);
   border-radius: 5px;
   text-decoration: none;
   font-size: 1.1rem;
   margin-top: 20px;
+  transition: all 0.4s ease;
 }
 
 .movieButton:hover {
-  background-color: #2980b9;
+  background-color: var(--primary-dark);
   transition: background-color 0.3s ease;
+  transform: translateY(-2px);
 }
