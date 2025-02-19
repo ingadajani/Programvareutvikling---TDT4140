@@ -30,10 +30,9 @@ const Banner = () => {
 
   return (
     <div className={styles.banner}>
-      <div className={styles.header}>
-        <div className={styles.text}>{pageTitle}</div>
-      </div>
-      <div className={styles.navbar}>
+        <div className={styles.header}>
+            <div className={styles.text}>{pageTitle}</div>
+        </div>
         <div className={styles.navigate} onClick={() => navigate('/search')}>
           <img src={search_icon} alt="search" />
           Search
@@ -49,9 +48,6 @@ const Banner = () => {
         <button className={styles.submit} onClick={handleSignOut}>
         Sign out
         </button>
-      </div>
-      {/* Changed from div to button for better accessibility */}
-      
     </div>
   );
 };
