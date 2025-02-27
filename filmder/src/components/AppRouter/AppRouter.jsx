@@ -1,4 +1,4 @@
-import { protectedRoutes, publicRoutes, notFoundRoute } from './routes';
+import { protectedRoutes, publicRoutes, notFoundRoute } from './routes.jsx';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router';
 import { useAuth } from '../../contexts/AuthContext';
 
