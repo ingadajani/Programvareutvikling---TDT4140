@@ -14,7 +14,7 @@
 }
 
 .buttonContainer {
-  margin-top: 20px; /* Legger litt avstand mellom teksten og knappen */
+  margin-top: 20px;
   display: flex;
   justify-content: center;
 }
@@ -98,3 +98,21 @@
   text-align: center;
 }
 
+.backButton {
+  position: fixed; /* Fester knappen øverst */
+  top: 20px;
+  left: 20px;
+  z-index: 1000; /* Sørger for at den alltid er over andre elementer */
+  padding: 10px 15px;
+  font-size: 16px;
+  background-color: #333;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.backButton:hover {
+  background-color: #555;
+}

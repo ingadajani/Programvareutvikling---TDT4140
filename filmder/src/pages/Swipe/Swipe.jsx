@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { collection, query, limit, getDocs } from 'firebase/firestore';
 import { firestore } from '../../firebase/firebase'; // Adjust import as needed
 import SwipeCardContainer from './SwipeCardContainer';
+import { useNavigate } from 'react-router'; 
 import styles from './Swipe.module.css';
 
 const Swipe = () => {
@@ -11,6 +12,7 @@ const Swipe = () => {
   const resetSwipes = () => {
     setCurrentIndex(0); 
   };
+  const navigate = useNavigate(); 
   
 
   useEffect(() => {
@@ -47,8 +49,12 @@ const Swipe = () => {
     return (
       <div className={styles.emptyState}>
         <p className={styles.swipeMessage}>No more movies to swipe</p>
+        <p className={styles.swipeContainer}></p>
         <button onClick={resetSwipes} className={styles.resetButton}>
           Reset Swipes
+        </button>
+        <button onClick={() => navigate("/")} className={styles.backButton}>
+        ← Tilbake til start
         </button>
       </div>
     );
@@ -56,11 +62,17 @@ const Swipe = () => {
   
 
   return (
-    <SwipeCardContainer
-      movies={movies}
-      currentIndex={currentIndex}
-      setCurrentIndex={setCurrentIndex}
-    />
+    <div className={styles.swipeContainer}>
+      <button onClick={() => navigate("/")} className={styles.backButton}>
+        ← Tilbake til start
+      </button>
+
+      <SwipeCardContainer
+        movies={movies}
+        currentIndex={currentIndex}
+        setCurrentIndex={setCurrentIndex}
+      />
+    </div>
   );
 };
 
