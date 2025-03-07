@@ -8,6 +8,10 @@ const Swipe = () => {
   const [movies, setMovies] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [loading, setLoading] = useState(true);
+  const resetSwipes = () => {
+    setCurrentIndex(0); 
+  };
+  
 
   useEffect(() => {
     const fetchMovies = async () => {
@@ -40,8 +44,16 @@ const Swipe = () => {
   }
 
   if (currentIndex >= movies.length) {
-    return <div className={styles.emptyState}>No more movies to swipe</div>;
+    return (
+      <div className={styles.emptyState}>
+        <p className={styles.swipeMessage}>No more movies to swipe</p>
+        <button onClick={resetSwipes} className={styles.resetButton}>
+          Reset Swipes
+        </button>
+      </div>
+    );
   }
+  
 
   return (
     <SwipeCardContainer

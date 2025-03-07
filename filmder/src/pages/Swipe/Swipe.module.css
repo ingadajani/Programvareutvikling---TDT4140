@@ -13,6 +13,28 @@
   margin-bottom: 30px;
 }
 
+.buttonContainer {
+  margin-top: 20px; /* Legger litt avstand mellom teksten og knappen */
+  display: flex;
+  justify-content: center;
+}
+
+.resetButton {
+  padding: 10px 20px;
+  font-size: 16px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.resetButton:hover {
+  background-color: #0056b3;
+}
+
+
 .nextCard {
   position: absolute;
   top: 0;
@@ -68,10 +90,11 @@
 .loading,
 .emptyState {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 500px;
-  width: 100%;
-  font-size: 1.2rem;
-  color: #666;
+  flex-direction: column; /* Legger elementene i en kolonne */
+  align-items: center; /* Sentrerer horisontalt */
+  justify-content: center; /* Sentrerer vertikalt */
+  height: 100vh; /* Sørger for at det fyller hele skjermen */
+  gap: 20px; /* Gir litt avstand mellom teksten og knappen */
+  text-align: center;
 }
+
