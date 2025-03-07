@@ -15,6 +15,7 @@ export const publicRoutes = [
   { path: '/', element: <Login /> },
   { path: '/login', element: <Login /> },
   { path: '/sign-up', element: <SignUp /> },
+  { path: "/swipe", element: <Swipe /> },
 ];
 //For when user tries to access a page that doesn't exist
 export const notFoundRoute = { path: '*', element: <NoPage /> };

@@ -139,6 +139,9 @@ const Home = () => {
     <div className={styles.container}>
       <Banner />
       <h1 className={styles.title}>Your Movie Recommendations</h1>
+      <button onClick={() => navigate("/swipe")} className={styles.swipeButton}>
+        Start Swiping 
+      </button>
       <button onClick={refreshMovies} className={styles.refreshButton}>
         Refresh Movies
       </button>

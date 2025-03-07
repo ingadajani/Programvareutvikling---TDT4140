@@ -90,11 +90,11 @@
 .loading,
 .emptyState {
   display: flex;
-  flex-direction: column; /* Legger elementene i en kolonne */
-  align-items: center; /* Sentrerer horisontalt */
-  justify-content: center; /* Sentrerer vertikalt */
-  height: 100vh; /* Sørger for at det fyller hele skjermen */
-  gap: 20px; /* Gir litt avstand mellom teksten og knappen */
+  flex-direction: column; 
+  align-items: center; 
+  justify-content: center; 
+  height: 100vh; 
+  gap: 20px; 
   text-align: center;
 }
 
