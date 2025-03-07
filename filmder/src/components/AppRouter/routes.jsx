@@ -1,5 +1,5 @@
 //file for all routes in the app
-import { Login, Home, SignUp, NoPage, Search, User, MovieDetail } from '../../pages';
+import { Login, Home, SignUp, NoPage, Search, User, MovieDetail, Swipe } from '../../pages';
 
 //For when user is logged in
 export const protectedRoutes = [
@@ -7,12 +7,13 @@ export const protectedRoutes = [
   { path: '/search', element: <Search /> },
   { path: '/user', element: <User /> },
   { path: '/movie/:id', element: <MovieDetail /> },
+  { path: 'swipe', element: <Swipe /> },
 ];
 
 //For when user is not logged in
 export const publicRoutes = [
   { path: '/', element: <Login /> },
-  {path : '/login', element: <Login />},
+  { path: '/login', element: <Login /> },
   { path: '/sign-up', element: <SignUp /> },
 ];
 //For when user tries to access a page that doesn't exist

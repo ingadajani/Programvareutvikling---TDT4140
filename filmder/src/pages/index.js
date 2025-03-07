@@ -5,3 +5,4 @@ export { default as NoPage } from './NoPage/NoPage';
 export { default as User  } from './User/User'
 export { default as Search } from './Search/Search';
 export { default as MovieDetail } from './MovieDetail/MovieDetail';
+export { default as Swipe } from './Swipe/Swipe';

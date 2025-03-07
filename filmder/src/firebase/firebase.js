@@ -32,11 +32,9 @@ const firestore = initializeFirestore(app, {
   localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }),
 });
 
-
-
 // Function to fetch movies from cache or network
 
 // Initialize Firebase Auth
 const auth = getAuth(app);
 
-export { app, firestore, collection, auth, query, where, getDocs, onSnapshot, doc, getDoc , limit};
+export { app, firestore, collection, auth, query, where, getDocs, onSnapshot, doc, getDoc, limit };

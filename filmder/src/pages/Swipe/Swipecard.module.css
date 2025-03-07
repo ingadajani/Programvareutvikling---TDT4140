@@ -1,0 +1,69 @@
+.swipeCard {
+  position: absolute;
+  background-color: white;
+  width: 300px;
+  height: 450px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y; /* Allow vertical scrolling but handle horizontal ourselves */
+}
+
+.swipeCard:active {
+  cursor: grabbing;
+}
+
+.swipeCardContent {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  pointer-events: none; /* Make the content non-interactive */
+}
+
+.posterContainer {
+  flex-grow: 1;
+  overflow: hidden;
+  pointer-events: none; /* Disable pointer events on container */
+}
+
+.filmPoster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none; /* Disable pointer events on image */
+  -webkit-user-drag: none; /* Prevent dragging in webkit */
+  -webkit-user-drag: none;
+  user-select: none;
+  -moz-user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+}
+
+.noPoster {
+  background-color: #e0e0e0;
+  color: #666;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  pointer-events: none;
+}
+
+.filmTitle {
+  padding: 16px;
+  font-weight: 600;
+  font-size: 1.2rem;
+  background-color: rgba(0, 0, 0, 0.8);
+  color: white;
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  box-sizing: border-box;
+  pointer-events: none; /* Disable pointer events on text */
+}
