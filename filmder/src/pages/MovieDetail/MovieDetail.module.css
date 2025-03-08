@@ -32,9 +32,10 @@
 }
 
 .movieTrailer {
-  width: 600px;
+  width: 700px;
   height: 400px;
   margin-top: 20px;
+  border-radius: 8px;
 }
 
 .moviePoster img {
