@@ -25,15 +25,14 @@ describe('Banner - Search Button', () => {
   it('navigates to the search page when the search button is clicked', () => {
     // Render the Banner component
     render(<Banner />);
-  
+
     // Find the Home div by its text
-    const searchButton = screen.getByText("Search").closest('div'); // Get the closest div element
-  
+    const searchButton = screen.getByText('Search').closest('div'); // Get the closest div element
+
     // Simulate a click on the Home div
     fireEvent.click(searchButton);
-  
+
     // Assert that navigate was called with '/home'
     expect(mockNavigate).toHaveBeenCalledWith('/search');
   });
-  
 });
