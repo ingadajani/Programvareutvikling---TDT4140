@@ -1,61 +1,8 @@
 {
-  "hash": "8dbc07ad",
-  "configHash": "295da516",
+  "hash": "5b3fd069",
+  "configHash": "5f3be749",
   "lockfileHash": "e3b0c442",
-  "browserHash": "d3985fe5",
-  "optimized": {
-    "firebase/app": {
-      "src": "../../filmder/node_modules/firebase/app/dist/esm/index.esm.js",
-      "file": "firebase_app.js",
-      "fileHash": "6c96bd59",
-      "needsInterop": false
-    },
-    "firebase/auth": {
-      "src": "../../filmder/node_modules/firebase/auth/dist/esm/index.esm.js",
-      "file": "firebase_auth.js",
-      "fileHash": "ac116c8d",
-      "needsInterop": false
-    },
-    "firebase/firestore": {
-      "src": "../../filmder/node_modules/firebase/firestore/dist/esm/index.esm.js",
-      "file": "firebase_firestore.js",
-      "fileHash": "3ef4ab4a",
-      "needsInterop": false
-    },
-    "framer-motion": {
-      "src": "../../filmder/node_modules/framer-motion/dist/es/index.mjs",
-      "file": "framer-motion.js",
-      "fileHash": "a91ef0cd",
-      "needsInterop": false
-    },
-    "react": {
-      "src": "../../filmder/node_modules/react/index.js",
-      "file": "react.js",
-      "fileHash": "b067c3ff",
-      "needsInterop": true
-    },
-    "react-dom/client": {
-      "src": "../../filmder/node_modules/react-dom/client.js",
-      "file": "react-dom_client.js",
-      "fileHash": "ad1c0848",
-      "needsInterop": true
-    },
-    "react-router": {
-      "src": "../../filmder/node_modules/react-router/dist/development/index.mjs",
-      "file": "react-router.js",
-      "fileHash": "6fb74523",
-      "needsInterop": false
-    }
-  },
-  "chunks": {
-    "chunk-GIEWHBGF": {
-      "file": "chunk-GIEWHBGF.js"
-    },
-    "chunk-Q2XJ45X7": {
-      "file": "chunk-Q2XJ45X7.js"
-    },
-    "chunk-DC5AMYBS": {
-      "file": "chunk-DC5AMYBS.js"
-    }
-  }
+  "browserHash": "2a0c54ed",
+  "optimized": {},
+  "chunks": {}
 }
