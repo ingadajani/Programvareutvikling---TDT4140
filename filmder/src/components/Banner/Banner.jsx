@@ -5,15 +5,29 @@ import { doSignOut } from '../../firebase/auth';
 import search_icon from '../../assets/search.png';
 import home_icon from '../../assets/home.png';
 import user_icon from '../../assets/user.png';
+import lock_icon from '../../assets/lock.png';
+import { getAuth } from 'firebase/auth';
+import { useEffect, useState } from 'react';
 
 const Banner = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const [admin, setAdmin] = useState(false);
+
+  useEffect(() => {
+      const user = getAuth().currentUser;
+      if (user) {
+        if (user.uid === 'woBSDD4xVcW67KfT5Zrlq7fLeP82') {
+          setAdmin(true);
+        }
+      }
+    }, []);
 
   const pageTitles = {
     '/home': 'Home',
     '/search': 'Search',
     '/user': 'User',
+    '/admin': 'Admin',
   };
 
   const pageTitle = pageTitles[location.pathname] || 'Filmder';
@@ -45,6 +59,12 @@ const Banner = () => {
           <img src={user_icon} alt="user" />
           User
         </div>
+        {admin && (
+            <div className={styles.navigate} onClick={() => navigate('/admin')}>
+              <img src={lock_icon} alt="lock" />
+              Admin
+            </div>
+        )}
         <button className={styles.submit} onClick={handleSignOut}>
         Sign out
         </button>

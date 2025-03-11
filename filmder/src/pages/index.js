@@ -4,4 +4,5 @@ export { default as SignUp } from './SignUp/SignUp';
 export { default as NoPage } from './NoPage/NoPage';
 export { default as User  } from './User/User'
 export { default as Search } from './Search/Search';
+export { default as Admin } from './Admin/Admin';
 export { default as MovieDetail } from './MovieDetail/MovieDetail';
