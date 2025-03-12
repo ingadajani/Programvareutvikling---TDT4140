@@ -29,6 +29,14 @@ const SwipeCardContainer = ({ movies, currentIndex, setCurrentIndex }) => {
 
   const handleSwipe = (direction) => {
     setCanSwipe(false);
+
+    if (direction === 'right') {
+      addNewLike(movies[currentIndex].id);
+    }
+    if (direction === 'left') {
+      addNewDislike(movies[currentIndex].id);
+    }
+
     console.log(`Swiped ${direction} on movie:`, movies[currentIndex]);
     const swipeValue = direction === 'right' ? 400 : -400;
     setSwipeDirection(swipeValue); // Trigger animation via state
@@ -44,12 +52,6 @@ const SwipeCardContainer = ({ movies, currentIndex, setCurrentIndex }) => {
 
   const swipe = (direction) => {
     if (canSwipe) handleSwipe(direction);
-      if (direction === 'right') {
-        addNewLike(movies[currentIndex].id);
-      }
-      if (direction === 'left') {
-        addNewDislike(movies[currentIndex].id);
-      }
   };
 
   const currentMovie = movies[currentIndex];
