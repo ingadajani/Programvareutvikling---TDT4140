@@ -2,10 +2,15 @@ import React, { useState } from 'react';
 import { motion, useMotionValue, useTransform, AnimatePresence } from 'framer-motion';
 import Swipecard from './Swipecard'; // Adjust import as needed
 import styles from './Swipe.module.css';
+import useUserFilms from '../../hooks/useUserFilms';
+import { auth } from '../../firebase/firebase';
 
 const SwipeCardContainer = ({ movies, currentIndex, setCurrentIndex }) => {
   const [canSwipe, setCanSwipe] = useState(true);
   const [swipeDirection, setSwipeDirection] = useState(null); // Track swipe direction
+
+  const [likedFilms, dislikedFilms, updateLikedFilms, addNewLike, updateDislikedFilms, addNewDislike] = useUserFilms(auth.currentUser.uid);
+
   const x = useMotionValue(0);
   const rotate = useTransform(x, [-300, 300], [-30, 30]);
   const opacity = useTransform(x, [-400, 0, 400], [0, 1, 0]); // Fade as x moves away from 0
@@ -39,6 +44,12 @@ const SwipeCardContainer = ({ movies, currentIndex, setCurrentIndex }) => {
 
   const swipe = (direction) => {
     if (canSwipe) handleSwipe(direction);
+      if (direction === 'right') {
+        addNewLike(movies[currentIndex].id);
+      }
+      if (direction === 'left') {
+        addNewDislike(movies[currentIndex].id);
+      }
   };
 
   const currentMovie = movies[currentIndex];
