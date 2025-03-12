@@ -4,7 +4,7 @@
   "private": true,
   "dependencies": {
     "@vitejs/plugin-react-swc": "^3.8.0",
-    "axios": "^1.8.2",
+    "axios": "^1.8.3",
     "bootstrap": "^5.3.3",
     "cra-template": "1.2.0",
     "dotenv": "^16.4.7",

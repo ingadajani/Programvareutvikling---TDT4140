@@ -59,8 +59,8 @@ const Search = () => {
     }));
 
     // Filter to ensure movies include ALL selected genres
-    const filteredResults = results.filter((movie) =>
-      selectedGenres.every((genre) => movie.genres.includes(genre))
+    const filteredResults = results.filter(
+      (movie) => movie.visible !== false && selectedGenres.every((genre) => movie.genres.includes(genre))
     );
 
     setMovies(filteredResults);
