@@ -61,7 +61,8 @@ const Home = () => {
   const handleMovieData = useCallback(
     (snapshot) => {
       const movieList = snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
-      const shuffledMovies = shuffleArray(movieList);
+      const visibleMovies = movieList.filter((movie) => movie.visible !== false);
+      const shuffledMovies = shuffleArray(visibleMovies);
       const filteredMovies = shuffledMovies.filter((movie) => !previousMovieIds.includes(movie.id));
       // If there are at least 8 new movies, use them; otherwise fall back to the full shuffled list.
       const finalMovies = filteredMovies.length >= 8 ? filteredMovies.slice(0, 8) : shuffledMovies.slice(0, 8);

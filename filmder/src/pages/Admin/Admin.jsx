@@ -22,28 +22,39 @@ const Admin = () => {
     }, []);
 
     useEffect(() => {
-        const fetchMovies = async () => {
-            setLoading(true);
-            const moviesRef = collection(firestore, 'movies');
-            const q = query(moviesRef);
-            const querySnapshot = await getDocs(q);
-            const visible = [];
-            const hidden = [];
-            querySnapshot.forEach((doc) => {
-                const movie = { id: doc.id, ...doc.data() };
-                if (movie.visible) {
-                    visible.push(movie);
-                } else {
-                    hidden.push(movie);
-                }
-            });
-            setVisibleMovies(visible);
-            setHiddenMovies(hidden);
-            setLoading(false);
-        };
+        const cachedVisibleMovies = localStorage.getItem('visibleMovies');
+        const cachedHiddenMovies = localStorage.getItem('hiddenMovies');
 
-        fetchMovies();
+        if (cachedVisibleMovies && cachedHiddenMovies) {
+            setVisibleMovies(JSON.parse(cachedVisibleMovies));
+            setHiddenMovies(JSON.parse(cachedHiddenMovies));
+            setLoading(false);
+        } else {
+            fetchMovies();
+        }
     }, []);
+
+    const fetchMovies = async () => {
+        setLoading(true);
+        const moviesRef = collection(firestore, 'movies');
+        const q = query(moviesRef);
+        const querySnapshot = await getDocs(q);
+        const visible = [];
+        const hidden = [];
+        querySnapshot.forEach((doc) => {
+            const movie = { id: doc.id, ...doc.data() };
+            if (movie.visible) {
+                visible.push(movie);
+            } else {
+                hidden.push(movie);
+            }
+        });
+        setVisibleMovies(visible);
+        setHiddenMovies(hidden);
+        localStorage.setItem('visibleMovies', JSON.stringify(visible));
+        localStorage.setItem('hiddenMovies', JSON.stringify(hidden));
+        setLoading(false);
+    };
 
     const handleMovieClick = async (movieId) => {
         const moviesRef = collection(firestore, 'movies');
@@ -57,12 +68,20 @@ const Admin = () => {
             });
         }).catch((error) => {});
         if (visibleMovies.find((movie) => movie.id === movieId)) {
-            setVisibleMovies(visibleMovies.filter((movie) => movie.id !== movieId));
-            setHiddenMovies(hiddenMovies.concat(visibleMovies.filter((movie) => movie.id === movieId)));
+            const updatedVisibleMovies = visibleMovies.filter((movie) => movie.id !== movieId);
+            const updatedHiddenMovies = hiddenMovies.concat(visibleMovies.filter((movie) => movie.id === movieId));
+            setVisibleMovies(updatedVisibleMovies);
+            setHiddenMovies(updatedHiddenMovies);
+            localStorage.setItem('visibleMovies', JSON.stringify(updatedVisibleMovies));
+            localStorage.setItem('hiddenMovies', JSON.stringify(updatedHiddenMovies));
         }
         else {
-            setHiddenMovies(hiddenMovies.filter((movie) => movie.id !== movieId));
-            setVisibleMovies(visibleMovies.concat(hiddenMovies.filter((movie) => movie.id === movieId)));
+            const updatedHiddenMovies = hiddenMovies.filter((movie) => movie.id !== movieId);
+            const updatedVisibleMovies = visibleMovies.concat(hiddenMovies.filter((movie) => movie.id === movieId));
+            setHiddenMovies(updatedHiddenMovies);
+            setVisibleMovies(updatedVisibleMovies);
+            localStorage.setItem('visibleMovies', JSON.stringify(updatedVisibleMovies));
+            localStorage.setItem('hiddenMovies', JSON.stringify(updatedHiddenMovies));
         }
     };
 
@@ -77,8 +96,11 @@ const Admin = () => {
                 }).catch((error) => {});
             });
         }).catch((error) => {});
-        setVisibleMovies(visibleMovies.concat(hiddenMovies));
+        const updatedVisibleMovies = visibleMovies.concat(hiddenMovies);
+        setVisibleMovies(updatedVisibleMovies);
         setHiddenMovies([]);
+        localStorage.setItem('visibleMovies', JSON.stringify(updatedVisibleMovies));
+        localStorage.setItem('hiddenMovies', JSON.stringify([]));
     };
 
     const onHideAll = () => {
@@ -92,8 +114,11 @@ const Admin = () => {
                 }).catch((error) => {});
             });
         }).catch((error) => {});
-        setHiddenMovies(hiddenMovies.concat(visibleMovies));
+        const updatedHiddenMovies = hiddenMovies.concat(visibleMovies);
+        setHiddenMovies(updatedHiddenMovies);
         setVisibleMovies([]);
+        localStorage.setItem('visibleMovies', JSON.stringify([]));
+        localStorage.setItem('hiddenMovies', JSON.stringify(updatedHiddenMovies));
     };
 
     return (
