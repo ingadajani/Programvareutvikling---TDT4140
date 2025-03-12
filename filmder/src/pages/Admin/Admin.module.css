@@ -1,13 +1,61 @@
 .container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 20px;
-  }
-  
-  .title {
-    margin-top: 50px;
-    font-size: 2rem;
-    margin-bottom: 20px;
-    color: var(--light);
-  }
+  padding: 20px;
+}
+
+.title {
+  margin-top: 50px;
+  font-size: 2rem;
+  padding: 20px;
+}
+
+.admin {
+  text-align: center;
+}
+
+.subtitle {
+  font-size: 1.5em;
+  margin-top: 20px;
+  width: 100%;
+}
+
+.noMovies {
+  font-size: 1.5em;
+  margin-top: 20px;
+  width: 100%;
+  text-align: center;
+  align-self: flex-start;
+}
+
+.moviesContainer {
+  display: flex;
+  width: 100%;
+  position: relative;
+}
+
+.moviesList > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 40px;
+  width: 100%;
+}
+
+.moviesList {
+  width: 100%;
+}
+
+.moviesContainer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background-color: #ccc;
+}
+
+button {
+  margin: 10px;
+  padding: 10px 20px;
+  font-size: 1em;
+  cursor: pointer;
+}
