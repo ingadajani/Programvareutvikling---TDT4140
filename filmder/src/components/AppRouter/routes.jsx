@@ -1,5 +1,5 @@
 //file for all routes in the app
-import { Login, Admin, Home, SignUp, NoPage, Search, User, MovieDetail } from '../../pages';
+import { Login, Admin, Home, SignUp, NoPage, Search, User, MovieDetail, Friends } from '../../pages';
 
 //For when user is logged in
 export const protectedRoutes = [
@@ -8,6 +8,7 @@ export const protectedRoutes = [
   { path: '/user', element: <User /> },
   { path: '/movie/:id', element: <MovieDetail /> },
   { path: '/admin', element: <Admin /> },
+  { path: '/friends', element: <Friends />}
 ];
 
 //For when user is not logged in
