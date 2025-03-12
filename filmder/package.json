@@ -9,7 +9,7 @@
     "dotenv": "^16.4.7",
     "filmder": "file:",
     "firebase": "^11.3.1",
-    "framer-motion": "^12.4.10",
+    "framer-motion": "^12.5.0",
     "my-react-app": "file:",
     "prettier": "^3.5.2",
     "react": "^19.0.0",
