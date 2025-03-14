@@ -1,9 +1,18 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { useNavigate } from 'react-router';
 import styles from './Swipecard.module.css';
 
 const Swipecard = ({ movie, drag = true }) => {
   const { title, poster, id } = movie;
+  const navigate = useNavigate();
+
+  const handleMovieClick = (movieId) => {
+    console.log("Navigating to movie with ID:", movieId); // Check if this logs in the console
+    navigate(`/movie/${movieId}`);
+  };
+  
+
 
   return (
     <motion.div
@@ -31,7 +40,16 @@ const Swipecard = ({ movie, drag = true }) => {
             <div className={styles.noPoster}>No Poster Available</div>
           )}
         </div>
-        <div className={styles.filmTitle}>{title}</div>
+        <div className={styles.filmTitle}>{title}
+          {/* Button to navigate to movie details */}
+          <button 
+            onClick={() => navigate(`/movie/${id}`)} 
+            onPointerDown={(e) => e.stopPropagation()}
+            className={styles.detailsButton}
+          >
+            Movie Details
+          </button>
+        </div>
       </div>
     </motion.div>
   );
