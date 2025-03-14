@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { collection, query, limit, getDocs } from 'firebase/firestore';
-import { firestore } from '../../firebase/firebase'; // Adjust import as needed
+import { firestore } from '../../firebase/firebase'; 
 import SwipeCardContainer from './SwipeCardContainer';
 import { useNavigate } from 'react-router'; 
 import styles from './Swipe.module.css';

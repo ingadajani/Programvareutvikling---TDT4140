@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, useMotionValue, useTransform, AnimatePresence } from 'framer-motion';
-import Swipecard from './Swipecard'; // Adjust import as needed
+import Swipecard from './Swipecard'; 
 import styles from './Swipe.module.css';
 import useUserFilms from '../../hooks/useUserFilms';
 import { auth } from '../../firebase/firebase';
