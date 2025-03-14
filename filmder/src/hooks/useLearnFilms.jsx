@@ -1,5 +1,7 @@
 import { useUserFilms } from "./useUserFilms";
 import { useCallback, useState } from 'react';
+import { Matrix } from 'ml-matrix';
+import {LogisticRegression} from 'ml-logistic-regression';
 
 
 const useLearnFilms = () => {
@@ -30,6 +32,8 @@ const useLearnFilms = () => {
     });
 
 
+
+
     const seenMovies = likes.concat(dislikes);
 
     const handleMovieData = useCallback(
@@ -37,7 +41,6 @@ const useLearnFilms = () => {
           const movieList = snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
           const visibleMovies = movieList.filter((movie) => movie.visible !== false);
           const filteredMovies = shuffledMovies.filter((movie) => !previousMovieIds.includes(movie.id));
-          // If there are at least 8 new movies, use them; otherwise fall back to the full shuffled list.
           const finalMovies = filteredMovies.length >= 8 ? filteredMovies.slice(0, 8) : shuffledMovies.slice(0, 8);
     
           // Save the new batch in localStorage.
@@ -45,8 +48,21 @@ const useLearnFilms = () => {
         },
         [seenMovies]
       );
+  
+  const no_likes = likes.length;
+  const no_dislikes = dislikes.legth;
 
-      
+  var zeros = Matrix.zeros(no_dislikes,1)
+  var ones = Matrix.ones(no_likes,1)
+
+  var Y_combined = Matrix.concat(zeros, ones, 0);
+  
+
+    
+
+
+
+
 
 
     
