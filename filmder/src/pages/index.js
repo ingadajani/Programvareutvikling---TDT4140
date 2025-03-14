@@ -8,3 +8,5 @@ export { default as Admin } from './Admin/Admin';
 export { default as MovieDetail } from './MovieDetail/MovieDetail';
 export { default as Friends } from './Friends/Friends';
 export { default as Event } from './Event/Event';
+export { default as EventDetail } from './EventDetail/EventDetail';
+export { default as CreateEvent } from './CreateEvent/CreateEvent';

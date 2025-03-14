@@ -12,6 +12,7 @@ import {
   persistentMultipleTabManager,
   initializeFirestore,
   limit,
+  orderBy,
 } from 'firebase/firestore';
 import { getAuth } from 'firebase/auth';
 import { getStorage } from 'firebase/storage';
@@ -27,87 +28,89 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
-const firestore = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) });
+const firestore = initializeFirestore(app, {
+  localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }),
+});
 const auth = getAuth(app);
 const storage = getStorage(app);
 
 export const getUsers = async () => {
   const usersRef = collection(firestore, 'users');
   const snapshot = await getDocs(usersRef);
-  return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+  return snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
 };
 
 export const getUserFriends = async (userId) => {
   const friendsRef = collection(firestore, 'friends');
   const q = query(friendsRef, where('user1', '==', userId));
   const snapshot = await getDocs(q);
-  return snapshot.docs.map(doc => doc.data().user2);
+  return snapshot.docs.map((doc) => doc.data().user2);
 };
 
 export const getPendingRequests = async (userId) => {
   const pendingRef = collection(firestore, 'pendingRequests');
   const q = query(pendingRef, where('receiver', '==', userId), where('status', '==', 'pending'));
   const snapshot = await getDocs(q);
-  return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+  return snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
 };
 
 export const sendFriendRequestByEmail = async (receiverEmail) => {
   const auth = getAuth();
   const user = auth.currentUser;
   if (!user) {
-    throw new Error("You must be logged in to send a friend request.");
+    throw new Error('You must be logged in to send a friend request.');
   }
-  
+
   const senderId = user.uid;
   const usersRef = collection(firestore, 'users');
   const trimmedEmail = receiverEmail.trim().toLowerCase();
-  
+
   const q = query(usersRef, where('email', '==', trimmedEmail));
   const snapshot = await getDocs(q);
   if (snapshot.empty) {
-    throw new Error("User with that email does not exist");
+    throw new Error('User with that email does not exist');
   }
-  
+
   const receiverDoc = snapshot.docs[0];
   const receiverId = receiverDoc.id;
-  
+
   if (senderId === receiverId) {
-    throw new Error("You cannot send a friend request to yourself.");
+    throw new Error('You cannot send a friend request to yourself.');
   }
-  
+
   const friendsRef = collection(firestore, 'friends');
   const friendQ = query(friendsRef, where('user1', '==', senderId), where('user2', '==', receiverId));
   const friendSnapshot = await getDocs(friendQ);
-  
+
   if (!friendSnapshot.empty) {
-    throw new Error("You are already friends with this user.");
+    throw new Error('You are already friends with this user.');
   }
-  
+
   const pendingRef = collection(firestore, 'pendingRequests');
   const pendingOutgoingQ = query(
-    pendingRef, 
-    where('sender', '==', senderId), 
+    pendingRef,
+    where('sender', '==', senderId),
     where('receiver', '==', receiverId),
     where('status', '==', 'pending')
   );
   const pendingOutgoingSnapshot = await getDocs(pendingOutgoingQ);
-  
+
   if (!pendingOutgoingSnapshot.empty) {
-    throw new Error("You have already sent a friend request to this user.");
+    throw new Error('You have already sent a friend request to this user.');
   }
-  
+
   const pendingIncomingQ = query(
-    pendingRef, 
-    where('sender', '==', receiverId), 
+    pendingRef,
+    where('sender', '==', receiverId),
     where('receiver', '==', senderId),
     where('status', '==', 'pending')
   );
   const pendingIncomingSnapshot = await getDocs(pendingIncomingQ);
-  
+
   if (!pendingIncomingSnapshot.empty) {
-    throw new Error("This user has already sent you a friend request. Check your pending requests.");
+    throw new Error('This user has already sent you a friend request. Check your pending requests.');
   }
-  
+
   await addDoc(pendingRef, {
     sender: senderId,
     receiver: receiverId,
@@ -119,47 +122,47 @@ export const sendFriendRequestByEmail = async (receiverEmail) => {
 export const acceptFriendRequest = async (requestId) => {
   const pendingRef = collection(firestore, 'pendingRequests');
   const requestDoc = await getDoc(doc(pendingRef, requestId));
-  
+
   if (!requestDoc.exists()) {
-    throw new Error("Friend request not found.");
+    throw new Error('Friend request not found.');
   }
-  
+
   const { sender, receiver } = requestDoc.data();
-  
+
   const friendsRef = collection(firestore, 'friends');
   const existingFriendQ = query(friendsRef, where('user1', '==', receiver), where('user2', '==', sender));
   const existingFriendSnapshot = await getDocs(existingFriendQ);
-  
+
   if (!existingFriendSnapshot.empty) {
     await deleteDoc(doc(pendingRef, requestId));
-    throw new Error("You are already friends with this user.");
+    throw new Error('You are already friends with this user.');
   }
-  
+
   await addDoc(friendsRef, {
     user1: sender,
     user2: receiver,
     status: 'accepted',
     createdAt: new Date(),
   });
-  
+
   await addDoc(friendsRef, {
     user1: receiver,
     user2: sender,
     status: 'accepted',
     createdAt: new Date(),
   });
-  
+
   await deleteDoc(doc(pendingRef, requestId));
 };
 
 export const declineFriendRequest = async (requestId) => {
   const pendingRef = collection(firestore, 'pendingRequests');
   const requestDoc = await getDoc(doc(pendingRef, requestId));
-  
+
   if (!requestDoc.exists()) {
-    throw new Error("Friend request not found.");
+    throw new Error('Friend request not found.');
   }
-  
+
   await deleteDoc(doc(pendingRef, requestId));
 };
 
@@ -177,4 +180,4 @@ export const removeFriend = async (userId, friendId) => {
   });
 };
 
-export { app, firestore, collection, auth, query, where, getDocs, doc, getDoc, storage, limit };
+export { app, firestore, collection, orderBy, auth, query, where, getDocs, addDoc, doc, getDoc, storage, limit };

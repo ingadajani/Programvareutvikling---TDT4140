@@ -1,24 +1,32 @@
-
+/* Event.module.css */
 .eventContainer {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  margin-top: 100px;
-  color: var(--light);
-}
-
-.createEventButton {
-    background-color: var(--primary);
+    padding: 20px;
+    color: var(--light);
+  }
+  
+  .header {
+    text-align: center;
+  }
+  
+  .createEvent {
+    margin-bottom: 20px;
+  }
+  
+  .createEventButton {
+    padding: 10px 20px;
+    background-color: var(--tertiary);
     color: var(--light);
     border: none;
-    padding: 10px 20px;
-    border-radius: 5px;
+    border-radius: 4px;
     cursor: pointer;
-    margin-top: 10px;
-    transition: all 0.3s ease;
-}
-
-.createEventButton:hover {
-    background-color: var(--primary-dark);
-}
+  }
+  
+  .upcomingEvents {
+    margin-top: 20px;
+  }
+  
+  .eventList {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
