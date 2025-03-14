@@ -7,3 +7,4 @@ export { default as Search } from './Search/Search';
 export { default as Admin } from './Admin/Admin';
 export { default as MovieDetail } from './MovieDetail/MovieDetail';
 export { default as Friends } from './Friends/Friends';
+export { default as Event } from './Event/Event';
