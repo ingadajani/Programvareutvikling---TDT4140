@@ -81,7 +81,7 @@
 
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router';
-import useLearnFilms from './useLearnFilms'; // Import the updated hook
+import useLearnFilms from '../../hooks/useLearnFilms'; // Import the updated hook
 import SwipeCardContainer from './SwipeCardContainer';
 import styles from './Swipe.module.css';
 
