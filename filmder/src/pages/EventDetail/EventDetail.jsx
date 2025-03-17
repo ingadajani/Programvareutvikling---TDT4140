@@ -64,6 +64,7 @@ const EventDetails = () => {
         setEvent((prev) => ({ ...prev, participants: newParticipants }));
         const eventRef = doc(firestore, 'events', id);
         await updateDoc(eventRef, { participants: newParticipants.map((p) => p.id) });
+        navigate('/event');
       } catch (error) {
         console.error('Error leaving event:', error);
         alert('Failed to leave event.');
