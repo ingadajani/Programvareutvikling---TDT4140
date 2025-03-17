@@ -1,4 +1,4 @@
-.container {
+.loginContainer {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -6,6 +6,7 @@
   box-sizing: border-box;
   margin-top: 70px;
 }
+
 .header {
   display: flex;
   justify-content: center;
@@ -85,4 +86,26 @@
 
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+
+.forgotPassword {
+  text-align: right;
+  margin: 10px 0;
+}
+
+.forgotPasswordLink {
+  color: #007bff;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.forgotPasswordLink:hover {
+  text-decoration: underline;
+}
+
+.success {
+  color: #28a745;
+  text-align: center;
+  margin: 10px 0;
+  font-size: 14px;
 }
