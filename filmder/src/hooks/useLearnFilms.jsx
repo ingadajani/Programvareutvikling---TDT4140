@@ -114,6 +114,8 @@ const useLearnFilms = () => {
       logreg.train(X_data_matrix, Y);
       const finalResults = logreg.predict(Xtest);
 
+      console.log(logreg.classifiers[0].weights);
+
       const recommended = unseenMovies
         .map((movie, index) => ({
           ...movie,
