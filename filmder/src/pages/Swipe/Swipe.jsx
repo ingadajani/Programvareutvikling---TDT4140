@@ -79,15 +79,25 @@
 // export default Swipe;
 
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import useLearnFilms from '../../hooks/useLearnFilms'; // Import the updated hook
 import SwipeCardContainer from './SwipeCardContainer';
 import styles from './Swipe.module.css';
 
 const Swipe = () => {
-  const { recommendedMovies, loading } = useLearnFilms(); // Get recommendations
+  const { recommendedMovies = [] } = useLearnFilms(); // Get recommendations
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [ movies, setMovies] = useState([]);
+
+
+  useEffect(() => {
+    setMovies(recommendedMovies);
+    setLoading(false)
+  }, [recommendedMovies])
+  
+
   const navigate = useNavigate();
 
   const resetSwipes = () => {
@@ -99,7 +109,13 @@ const Swipe = () => {
   }
 
   if (recommendedMovies.length === 0) {
-    return <div className={styles.emptyState}>No new recommendations found</div>;
+    return (
+      <div className={styles.emptyState}>
+        <button onClick={() => navigate("/")} className={styles.backButton}>
+          ← Tilbake til start
+        </button>
+      No new recommendations found
+      </div>);
   }
 
   if (currentIndex >= recommendedMovies.length) {
@@ -122,7 +138,7 @@ const Swipe = () => {
         ← Tilbake til start
       </button>
       <SwipeCardContainer
-        movies={recommendedMovies}
+        movies={movies}
         currentIndex={currentIndex}
         setCurrentIndex={setCurrentIndex}
       />
