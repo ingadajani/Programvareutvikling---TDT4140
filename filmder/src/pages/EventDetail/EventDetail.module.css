@@ -1,78 +1,181 @@
 .container {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 20px;
-    color: var(--light);
-  }
-  
-  .header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
-    margin-top: 100px;
-  }
-  
-  .title {
-    margin: 0;
-    color: var(--light);
-  }
-  
-  .details {
-    background: var(--secondary);
-    padding: 15px;
-    border-radius: 4px;
-    margin-bottom: 20px;
-  }
-  
-  .details p {
-    margin: 10px 0;
-  }
-  
-  .participants {
-    margin-bottom: 20px;
-  }
-  
-  .participantList {
-    list-style: none;
-    padding: 0;
-  }
-  
-  .participantItem {
-    padding: 10px;
-    background: var(--secondary);
-    border-radius: 4px;
-    margin-bottom: 5px;
-  }
-  
-  .button {
-    padding: 10px 20px;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    color: var(--light);
-    transition: background-color 0.2s;
-  }
-  
-  .deleteButton {
-    background-color: #dc3545;
-  }
-  
-  .deleteButton:hover {
-    background-color: #c82333;
-  }
-  
-  .leaveButton {
-    background-color: #6c757d;
-  }
-  
-  .leaveButton:hover {
-    background-color: #5a6268;
-  }
-  
-  .loading,
-  .error {
-    text-align: center;
-    padding: 20px;
-    color: var(--light);
-  }
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  color: var(--light);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  margin-top: 100px;
+}
+
+.title {
+  margin: 0;
+  color: var(--light);
+}
+
+.details {
+  background: var(--secondary);
+  padding: 15px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+}
+
+.details p {
+  margin: 10px 0;
+}
+
+.participants {
+  margin-bottom: 20px;
+}
+
+.participantList {
+  list-style: none;
+  padding: 0;
+}
+
+.participantItem {
+  padding: 10px;
+  background: var(--secondary);
+  border-radius: 4px;
+  margin-bottom: 5px;
+}
+
+.button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--light);
+  transition: background-color 0.2s;
+}
+
+.deleteButton {
+  background-color: var(--tertiary);
+}
+
+.deleteButton:hover {
+  background-color: var(--tertiary-dark);
+}
+
+.leaveButton {
+  background-color: var(--secondary-dark);
+}
+
+.leaveButton:hover {
+  background-color: var(--dark);
+}
+
+.inviteButton {
+  background-color: var(--primary);
+  margin-right: 8px;
+}
+
+.inviteButton:hover {
+  background-color: var(--primary-dark);
+}
+
+.loading,
+.error {
+  text-align: center;
+  padding: 20px;
+  color: var(--light);
+}
+
+.popupOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.popup {
+  background: var(--secondary);
+  padding: 20px;
+  border-radius: 4px;
+  width: 400px;
+  max-height: 80vh;
+  overflow-y: auto;
+  color: var(--light);
+}
+
+.popup h2 {
+  margin: 0 0 16px 0;
+  color: var(--light);
+}
+
+.friendList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.friendButton {
+  padding: 8px 12px;
+  border: 1px solid var(--light);
+  border-radius: 4px;
+  background: var(--secondary);
+  color: var(--light);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.friendButton:hover {
+  background: var(--secondary-dark);
+}
+
+.friendButton.selected {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--light);
+}
+
+.popupActions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.inviteSelectedButton {
+  background-color: var(--primary);
+  color: var(--light);
+  border-radius: 20px;
+}
+
+.inviteSelectedButton:hover {
+  background-color: var(--primary-dark);
+}
+
+.inviteSelectedButton:disabled {
+  background-color: var(--secondary-dark);
+  cursor: not-allowed;
+}
+
+.cancelButton {
+  background-color: var(--tertiary);
+  color: var(--light);
+  border-radius: 20px;
+}
+
+.cancelButton:hover {
+  background-color: var(--tertiary-dark);
+}
+.returnButton {
+  background-color: var(--secondary-dark);
+  color: var(--light);
+}
+
+.returnButton:hover {
+  background-color: var(--dark);
+}
