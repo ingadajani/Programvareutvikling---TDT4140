@@ -11,8 +11,8 @@ const useLearnFilms = () => {
   const [loading, setLoading] = useState(false);
 
   const [likedFilms, dislikedFilms] = useUserFilms(auth.currentUser?.uid || ""); // Fallback for no user
-  const likes = likedFilms(); // Array of liked movie objects
-  const dislikes = dislikedFilms(); // Array of disliked movie objects
+  const likes = likedFilms; // Array of liked movie objects
+  const dislikes = dislikedFilms; // Array of disliked movie objects
 
   // Move handleMovieData above useEffect
   const handleMovieData = useCallback((snapshot) => {
