@@ -13,6 +13,7 @@ import {
   initializeFirestore,
   limit,
   orderBy,
+  updateDoc,
 } from 'firebase/firestore';
 import { getAuth } from 'firebase/auth';
 import { getStorage } from 'firebase/storage';
@@ -180,4 +181,46 @@ export const removeFriend = async (userId, friendId) => {
   });
 };
 
-export { app, firestore, collection, orderBy, auth, query, where, getDocs, addDoc, doc, getDoc, storage, limit };
+export const createEvent = async (eventData) => {
+  const userId = auth.currentUser.uid;
+  const newEvent = {
+    name: eventData.name,
+    date: new Date(eventData.date),
+    detail: eventData.detail || '',
+    participants:
+      Array.isArray(eventData.participants) && eventData.participants.length > 0 ? eventData.participants : [userId],
+    createdBy: userId,
+    createdAt: new Date(),
+  };
+  return await addDoc(collection(firestore, 'events'), newEvent);
+};
+
+export const leaveEvent = async (eventId, userId) => {
+  const eventRef = doc(firestore, 'events', eventId);
+  const docSnap = await getDoc(eventRef);
+  if (!docSnap.exists()) {
+    throw new Error('Event does not exist.');
+  }
+  const data = docSnap.data();
+  const participants = Array.isArray(data.participants) ? data.participants : [];
+  const updatedParticipants = participants.filter((id) => id !== userId);
+  await updateDoc(eventRef, { participants: updatedParticipants });
+};
+
+export {
+  app,
+  deleteDoc,
+  updateDoc,
+  firestore,
+  collection,
+  orderBy,
+  auth,
+  query,
+  where,
+  getDocs,
+  addDoc,
+  doc,
+  getDoc,
+  storage,
+  limit,
+};

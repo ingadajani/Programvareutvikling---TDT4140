@@ -2,6 +2,9 @@
 .eventContainer {
     padding: 20px;
     color: var(--light);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
   
   .header {

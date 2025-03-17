@@ -40,8 +40,8 @@ const Event = () => {
     navigate('/createEvent');
   };
 
-  const handleEventClick = (eventId) => {
-    navigate(`/event/${eventId}`);
+  const handleEventClick = (id) => {
+    navigate(`/event/${id}`);
   };
 
   return (

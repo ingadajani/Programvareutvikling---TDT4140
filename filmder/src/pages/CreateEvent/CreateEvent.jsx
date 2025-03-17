@@ -1,21 +1,21 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router';
-import { auth, firestore, collection, getDocs, doc, getDoc, addDoc, getUserFriends } from '../../firebase/firebase';
+import { auth, firestore, getUserFriends, createEvent, getDoc, doc } from '../../firebase/firebase';
 import styles from './CreateEvent.module.css';
 
 const CreateEvent = () => {
-  const [friends, setFriends] = useState([]); 
-  const [selectedFriends, setSelectedFriends] = useState([]); 
-  const [eventName, setEventName] = useState(''); 
-  const [eventDate, setEventDate] = useState(''); 
+  const [friends, setFriends] = useState([]);
+  const [selectedFriends, setSelectedFriends] = useState([]);
+  const [eventName, setEventName] = useState('');
+  const [eventDate, setEventDate] = useState('');
+  const [eventDetail, setEventDetail] = useState('');
   const navigate = useNavigate();
-
 
   useEffect(() => {
     const fetchFriends = async () => {
       try {
-        const userId = auth.currentUser.uid; 
-        const friendIds = await getUserFriends(userId); 
+        const userId = auth.currentUser.uid;
+        const friendIds = await getUserFriends(userId);
         const friendDocs = await Promise.all(friendIds.map((id) => getDoc(doc(firestore, 'users', id))));
         const friendsData = friendDocs.map((docSnap) => ({
           id: docSnap.id,
@@ -41,17 +41,14 @@ const CreateEvent = () => {
       alert('Please enter an event name and date.');
       return;
     }
-
     try {
-      const userId = auth.currentUser.uid;
       const eventData = {
         name: eventName,
-        date: new Date(eventDate), 
-        participants: [userId, ...selectedFriends], 
-        createdBy: userId,
-        createdAt: new Date(),
+        date: eventDate,
+        detail: eventDetail,
+        participants: [auth.currentUser.uid, ...selectedFriends],
       };
-      const docRef = await addDoc(collection(firestore, 'events'), eventData);
+      const docRef = await createEvent(eventData);
       navigate(`/event/${docRef.id}`);
     } catch (error) {
       console.error('Error creating event:', error);
@@ -63,19 +60,18 @@ const CreateEvent = () => {
     <div className={styles.container}>
       <h1>Create Event</h1>
       <form onSubmit={handleCreateEvent}>
-        {/* Event Name Input */}
         <div className={styles.inputGroup}>
           <label>Event Name</label>
           <input type="text" value={eventName} onChange={(e) => setEventName(e.target.value)} required />
         </div>
-
-        {/* Event Date Input */}
         <div className={styles.inputGroup}>
           <label>Event Date</label>
           <input type="date" value={eventDate} onChange={(e) => setEventDate(e.target.value)} required />
         </div>
-
-        {/* Friends Selection */}
+        <div className={styles.inputGroup}>
+          <label>Event Detail</label>
+          <textarea value={eventDetail} onChange={(e) => setEventDetail(e.target.value)} />
+        </div>
         <div>
           <h2>Select Friends</h2>
           <div className={styles.friendList}>
@@ -95,8 +91,6 @@ const CreateEvent = () => {
             )}
           </div>
         </div>
-
-        {/* Create Event Button */}
         <button type="submit" className={styles.createButton}>
           Create Event
         </button>
