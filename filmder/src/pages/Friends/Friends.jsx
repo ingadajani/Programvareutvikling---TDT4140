@@ -143,17 +143,22 @@ const Friends = () => {
       <div className={styles.section}>
         <h2>Pending Friend Requests</h2>
         <div>
-          {pendingRequests.map((request) => (
-            <PendingFriendCard
-              key={request.id}
-              username={request.senderName} 
-              profilePicture={request.profilePicture}
-              onAccept={() => handleAcceptFriendRequest(request.id)}
-              onDecline={() => handleDeclineFriendRequest(request.id)}
-            />
-          ))}
+          {pendingRequests.length > 0 ? (
+            pendingRequests.map((request) => (
+              <PendingFriendCard
+                key={request.id}
+                username={request.senderName}
+                profilePicture={request.profilePicture}
+                onAccept={() => handleAcceptFriendRequest(request.id)}
+                onDecline={() => handleDeclineFriendRequest(request.id)}
+              />
+            ))
+          ) : (
+            <p>No current pending requests</p>
+          )}
         </div>
       </div>
+
 
       <div className={styles.section}>
         <h2>Your Friends</h2>
