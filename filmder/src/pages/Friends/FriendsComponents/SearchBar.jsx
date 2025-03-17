@@ -16,7 +16,7 @@ const SearchBar = ({ onSearch }) => {
       <img src="https://img.icons8.com/ios/50/000000/search.png" alt="Search" className={styles.searchIcon} />
       <input
         type="text"
-        placeholder="Search..."
+        placeholder="Search for friends..."
         value={query}
         onChange={handleChange}
         className={styles.searchInput}

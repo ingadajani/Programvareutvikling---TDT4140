@@ -127,7 +127,6 @@ const Friends = () => {
       </button>
 
       <div className={styles.section}>
-        <h2>Search Users</h2>
         <div>
           {filteredUsers.map((user) => (
             <FriendRequestCard
