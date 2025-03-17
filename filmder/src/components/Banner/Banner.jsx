@@ -8,6 +8,7 @@ import user_icon from '../../assets/user.png';
 import swipe_icon from '../../assets/swipe.png';
 import lock_icon from '../../assets/lock.png';
 import frinds_icon from '../../assets/friends.png';
+import event_icon from '../../assets/events.png';
 import { getAuth } from 'firebase/auth';
 import { useEffect, useState } from 'react';
 
@@ -28,6 +29,8 @@ const Banner = () => {
   const pageTitles = {
     '/swipe': 'Swipe',
     '/home': 'Home',
+    '/event': 'Event',
+    '/friends ': 'Friends',
     '/search': 'Search',
     '/user': 'User',
     '/admin': 'Admin',
@@ -58,18 +61,22 @@ const Banner = () => {
         <img src={home_icon} alt="home" />
         Home
       </div>
+      <div className={styles.navigate} onClick={() => navigate('/swipe')}>
+        <img src={swipe_icon} alt="swipe" /> 
+          Swipe
+        </div>
       <div className={styles.navigate} onClick={() => navigate('/friends')}>
         <img src={frinds_icon} alt="friends" />
         Friends
+      </div>
+      <div className={styles.navigate} onClick={() => navigate('/event')}>
+        <img src={event_icon} alt="event" />
+        Event
       </div>
       <div className={styles.navigate} onClick={() => navigate('/user')}>
         <img src={user_icon} alt="user" />
         User
       </div>
-      <div className={styles.navigate} onClick={() => navigate('/swipe')}>
-        <img src={swipe_icon} alt="swipe" /> 
-          Swipe
-        </div>
       {admin && (
         <div className={styles.navigate} onClick={() => navigate('/admin')}>
           <img src={lock_icon} alt="lock" />
