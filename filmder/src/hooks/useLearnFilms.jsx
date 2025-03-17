@@ -70,7 +70,7 @@ const useLearnFilms = () => {
 
     const zeros = Matrix.zeros(no_dislikes, 1);
     const ones = Matrix.ones(no_likes, 1);
-    const Y = Matrix.concat(zeros, ones, 0);
+    const Y = Matrix.vstack([zeros, ones]);
 
     const X_data_matrix = Matrix.zeros(sample_size, no_covariates);
     const Xtest = Matrix.zeros(pendingMovies.length, no_covariates);
