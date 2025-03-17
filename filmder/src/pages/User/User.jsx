@@ -1,9 +1,17 @@
 import { useState, useEffect } from "react";
-import { auth, firestore, storage } from "../../firebase/firebase"; // Import storage
-import { doc, onSnapshot, setDoc, getDoc } from "firebase/firestore";
-import { ref, uploadBytes, getDownloadURL } from "firebase/storage"; // Import Firebase storage methods
+import { auth, firestore, storage } from "../../firebase/firebase";
+import { doc, onSnapshot, setDoc } from "firebase/firestore";
+import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
 import styles from "./User.module.css";
 import Banner from "../../components/Banner/Banner";
+
+const genres = [
+  "Action", "Adventure", "Animation", "Comedy",
+  "Crime", "Documentary", "Drama", "Family",
+  "Fantasy", "History", "Horror", "Music",
+  "Mystery", "Romance", "Science Fiction",
+  "Thriller", "TV Movie", "War", "Western"
+];
 
 const User = () => {
   const [user, setUser] = useState(null);
@@ -27,7 +35,6 @@ const User = () => {
           });
         }
       });
-
       return () => unsubscribe();
     }
   }, []);
@@ -36,18 +43,26 @@ const User = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
+  const handleGenreClick = (genre) => {
+    setFormData((prevData) => ({
+      ...prevData,
+      genres: prevData.genres.includes(genre)
+        ? prevData.genres.filter((g) => g !== genre)
+        : [...prevData.genres, genre]
+    }));
+  };
+
   const handleImageChange = async (e) => {
     const file = e.target.files[0];
     if (file) {
       try {
         const base64String = await convertImageToBase64(file);
-        setFormData({ ...formData, profilePic: base64String }); // Store in state
+        setFormData({ ...formData, profilePic: base64String });
       } catch (error) {
         console.error("Error converting image to Base64:", error);
       }
     }
   };
-
 
   const convertImageToBase64 = (file, maxWidth = 300, maxHeight = 300) => {
     return new Promise((resolve, reject) => {
@@ -62,7 +77,6 @@ const User = () => {
           const canvas = document.createElement("canvas");
           const ctx = canvas.getContext("2d");
   
-          // Calculate new dimensions
           let width = img.width;
           let height = img.height;
   
@@ -72,13 +86,11 @@ const User = () => {
             height = Math.round(height * scale);
           }
   
-          // Resize image
           canvas.width = width;
           canvas.height = height;
           ctx.drawImage(img, 0, 0, width, height);
   
-          // Convert to Base64 with compression
-          const compressedBase64 = canvas.toDataURL("image/jpeg", 0.7); // 0.7 = 70% quality
+          const compressedBase64 = canvas.toDataURL("image/jpeg", 0.7);
           resolve(compressedBase64);
         };
   
@@ -88,7 +100,6 @@ const User = () => {
       reader.onerror = (error) => reject(error);
     });
   };
-  
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -97,7 +108,7 @@ const User = () => {
     try {
       const updatedData = {
         email: user.email,
-        ...formData, // Already contains Base64 profilePic
+        ...formData,
       };
   
       await setDoc(doc(firestore, "users", user.uid), updatedData);
@@ -106,19 +117,13 @@ const User = () => {
       console.error("Error saving data:", error);
     }
   };
-  
-  
 
   return (
     <div className={styles.container}>
       <Banner />
       <h2 className={styles.title}>User Profile</h2>
       <form onSubmit={handleSubmit} className={styles.form}>
-        
-        {/* Show profile picture if available */}
         {formData.profilePic && <img src={formData.profilePic} alt="Profile" className={styles.profilePic} />}
-        
-        {/* File input for image selection */}
         <input type="file" accept="image/*" onChange={handleImageChange} className={styles.fileInput} />
         {uploading && <p>Uploading...</p>}
         
@@ -141,6 +146,20 @@ const User = () => {
           required
         />
         
+        <h3>Preferred Genres</h3>
+        <div className={styles.genreButtons}>
+          {genres.map((genre) => (
+            <button
+              key={genre}
+              type="button"
+              onClick={() => handleGenreClick(genre)}
+              className={formData.genres.includes(genre) ? styles.active : ""}
+            >
+              {genre}
+            </button>
+          ))}
+        </div>
+
         <button type="submit" className={styles.button} disabled={uploading}>
           {uploading ? "Saving..." : "Save"}
         </button>
