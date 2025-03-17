@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { LogisticRegression } from 'ml-logistic-regression';
 import { Matrix } from 'ml-matrix';
 import { collection, query, limit, getDocs } from 'firebase/firestore';
-import { firestore, auth } from './firebase'; // Ensure auth is imported
+import { firestore, auth } from '../firebase/firebase'; // Ensure auth is imported
 
 const useLearnFilms = () => {
   const [recommendedMovies, setRecommendedMovies] = useState([]);
