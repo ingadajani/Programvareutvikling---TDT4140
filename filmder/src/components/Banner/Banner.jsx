@@ -5,6 +5,7 @@ import { doSignOut } from '../../firebase/auth';
 import search_icon from '../../assets/search.png';
 import home_icon from '../../assets/home.png';
 import user_icon from '../../assets/user.png';
+import swipe_icon from '../../assets/swipe.png';
 import lock_icon from '../../assets/lock.png';
 import frinds_icon from '../../assets/friends.png';
 import { getAuth } from 'firebase/auth';
@@ -25,6 +26,7 @@ const Banner = () => {
   }, []);
 
   const pageTitles = {
+    '/swipe': 'Swipe',
     '/home': 'Home',
     '/search': 'Search',
     '/user': 'User',
@@ -64,6 +66,10 @@ const Banner = () => {
         <img src={user_icon} alt="user" />
         User
       </div>
+      <div className={styles.navigate} onClick={() => navigate('/swipe')}>
+        <img src={swipe_icon} alt="swipe" /> 
+          Swipe
+        </div>
       {admin && (
         <div className={styles.navigate} onClick={() => navigate('/admin')}>
           <img src={lock_icon} alt="lock" />
