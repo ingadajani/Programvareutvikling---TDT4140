@@ -64,5 +64,24 @@
   bottom: 0;
   width: 100%;
   box-sizing: border-box;
-  pointer-events: none;
+  pointer-events: auto; /* Allow interactions */
+  display: flex;
+  justify-content: space-between; /* Space between title and button */
+  align-items: center;
+}
+
+.detailsButton {
+  background-color: #8a2be2 ;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease-in-out;
+  pointer-events: auto; /* Ensure button stays clickable */
+}
+
+.detailsButton:hover {
+  background-color: #7107c3;
 }
