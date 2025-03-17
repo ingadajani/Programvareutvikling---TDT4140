@@ -1,6 +1,6 @@
 import { useUserFilms } from "./useUserFilms";
 import { useCallback, useEffect, useState } from 'react';
-const LogisticRegression = require('ml-logistic-regression');
+import LogisticRegression from 'ml-logistic-regression';
 import { Matrix } from 'ml-matrix';
 import { collection, query, limit, getDocs } from 'firebase/firestore';
 import { firestore, auth } from '../firebase/firebase'; // Ensure auth is imported
