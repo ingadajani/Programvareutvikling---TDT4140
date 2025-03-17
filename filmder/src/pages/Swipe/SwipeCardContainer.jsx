@@ -9,7 +9,7 @@ const SwipeCardContainer = ({ movies, currentIndex, setCurrentIndex }) => {
   const [canSwipe, setCanSwipe] = useState(true);
   const [swipeDirection, setSwipeDirection] = useState(null); // Track swipe direction
 
-  const [likedFilms, dislikedFilms, updateLikedFilms, addNewLike, updateDislikedFilms, addNewDislike] = useUserFilms(auth.currentUser.uid);
+  const { likedFilmIds, dislikedFilmIds, updateLikedFilmIds, addNewLikeId, updateDislikedFilmIds, addNewDislikeId } = useUserFilms(auth.currentUser.uid);
 
   const x = useMotionValue(0);
   const rotate = useTransform(x, [-300, 300], [-30, 30]);
@@ -31,10 +31,10 @@ const SwipeCardContainer = ({ movies, currentIndex, setCurrentIndex }) => {
     setCanSwipe(false);
 
     if (direction === 'right') {
-      addNewLike(movies[currentIndex].id);
+      addNewLikeId(movies[currentIndex].id);
     }
     if (direction === 'left') {
-      addNewDislike(movies[currentIndex].id);
+      addNewDislikeId(movies[currentIndex].id);
     }
 
     console.log(`Swiped ${direction} on movie:`, movies[currentIndex]);
