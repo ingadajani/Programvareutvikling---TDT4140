@@ -89,14 +89,14 @@ export const useUserFilms = (userId) => {
     }
   };
 
-  return {
+  return [
     likedFilms,
     dislikedFilms,
     updateLikedFilms,
     addNewLike,
     updateDislikedFilms,
     addNewDislike
-  };
+  ];
 };
 
 export default useUserFilms;
