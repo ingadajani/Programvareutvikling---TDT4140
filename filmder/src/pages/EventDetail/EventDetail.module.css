@@ -179,3 +179,38 @@
 .returnButton:hover {
   background-color: var(--dark);
 }
+
+
+.plannedMovies {
+  margin-bottom: 20px;
+  align-items: center;
+  justify-content: center;
+}
+
+.plannedMoviesList {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); 
+}
+
+.commonMovies {
+  margin-bottom: 20px;
+}
+
+.commonMoviesList {
+  display: flex;
+  overflow-x: auto;
+  gap: 120px;
+  padding-bottom: 10px; 
+}
+
+.movieWrapper {
+  width: 200px; 
+  flex-shrink: 0;
+  position: relative;
+}
+
+.movieWrapper input {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
