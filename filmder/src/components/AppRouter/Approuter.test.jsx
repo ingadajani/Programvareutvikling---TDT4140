@@ -11,6 +11,12 @@ vi.mock('../../pages', () => ({
   Search: () => <div>Search Page</div>,
   User: () => <div>User Page</div>,
   MovieDetail: () => <div>Movie Detail Page</div>,
+  Swipe: () => <div>Swipe Page</div>,
+  Admin: () => <div>Admin</div>,
+  Friends: () => <div>Friends</div>,
+  Event: () => <div>Event</div>, 
+  CreateEvent: () => <div>CreateEvent</div>,
+  EventDetail: () => <div>EventDetail</div>
 }));
 
 describe('AppRouter', () => {
