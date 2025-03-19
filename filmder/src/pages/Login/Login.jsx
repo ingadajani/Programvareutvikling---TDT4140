@@ -1,27 +1,25 @@
-import styles from"./Login.module.css"
-
+import styles from "./Login.module.css"
 import lock_icon from "../../assets/lock.png"
 import email_icon from "../../assets/email.png"
-import { doSignInWithEmailAndPassword } from "../../firebase/auth"
+import { doSignInWithEmailAndPassword, doPasswordReset } from "../../firebase/auth"
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
 import { useAuth } from "../../contexts/AuthContext";
-
 
 const Login = () => {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
     const [isSigningIn, setIsSigningIn] = useState(false);
+    const [resetMessage, setResetMessage] = useState("");
     const navigate = useNavigate();
     const { userLoggedIn } = useAuth();
-    
 
     useEffect(() => {
         if (userLoggedIn) {
-          navigate("/home"); // Redirect if already logged in
+          navigate("/home");
         }
-      }, [userLoggedIn, navigate]);
+    }, [userLoggedIn, navigate]);
 
     const onSubmit = async (e) => {
         e.preventDefault();
@@ -35,7 +33,6 @@ const Login = () => {
             } finally {
                 setIsSigningIn(false);
             }
-            
         }
     }
 
@@ -46,9 +43,22 @@ const Login = () => {
         } else if (name === "password") {
             setPassword(value);
         }
-
         if (error) {
-            setError(""); // Clear error when the user starts typing
+            setError("");
+        }
+    };
+
+    const handlePasswordReset = async () => {
+        if (!email) {
+            setError("Please enter your email first");
+            return;
+        }
+        try {
+            await doPasswordReset(email);
+            setResetMessage("Password reset email sent. Check your inbox.");
+            setError("");
+        } catch (error) {
+            setError("Error sending reset email. Please try again.");
         }
     };
 
@@ -57,7 +67,7 @@ const Login = () => {
             <div className={styles.header}>
                 <div className={styles.text}>Welcome to Filmder</div>
             </div>
-            <form onSubmit={onSubmit}> {/* Form submission event */}
+            <form onSubmit={onSubmit}>
                 <div className={styles.inputs}>
                     <div className={styles.input}>
                         <img src={email_icon} alt="email" />
@@ -81,6 +91,15 @@ const Login = () => {
                     </div>
                 </div>
                 {error && <div className={styles.error}>{error}</div>}
+                {resetMessage && <div className={styles.success}>{resetMessage}</div>}
+                <div className={styles.forgotPassword}>
+                    <span 
+                        onClick={handlePasswordReset}
+                        className={styles.forgotPasswordLink}
+                    >
+                        Forgot Password?
+                    </span>
+                </div>
                 <div className={styles.submitContainer}>
                     <div className={styles.submit} onClick={onSubmit}>
                         Log in

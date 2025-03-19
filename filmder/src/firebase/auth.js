@@ -1,4 +1,4 @@
-import { createUserWithEmailAndPassword, updatePassword, signInWithEmailAndPassword, signOut } from 'firebase/auth';
+import { createUserWithEmailAndPassword, updatePassword, signInWithEmailAndPassword, signOut, sendPasswordResetEmail } from 'firebase/auth';
 import { auth } from './firebase';
 
 export const doCreateUserWithEmailAndPassword = async (email, password) => {
@@ -20,4 +20,9 @@ export const doSignOut = async () => {
 
 export const doPasswordChange = (password) => {
   return updatePassword(auth.currentUser, password);
+};
+
+// Add this to your existing auth exports
+export const doPasswordReset = (email) => {
+  return sendPasswordResetEmail(auth, email);
 };
