@@ -26,7 +26,9 @@
   "scripts": {
     "start": "vite",
     "build": "tsc && vite build",
-    "serve": "vite preview"
+    "serve": "vite preview",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage --watch=false"
   },
   "browserslist": {
     "production": [
@@ -41,7 +43,9 @@
     ]
   },
   "devDependencies": {
-    "@vitest/coverage-v8": "^3.0.7",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.2.0",
+    "@vitest/coverage-v8": "^3.0.8",
     "jsdom": "^26.0.0",
     "vitest": "^3.0.7"
   }

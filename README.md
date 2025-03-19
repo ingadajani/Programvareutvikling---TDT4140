@@ -42,13 +42,13 @@ If port 5173 is occupied, Vite will automatically use another port.
 Run the Vitest Unit tests with:
 
 ```sh
-npm test
+npm run test
 ```
 
 or
 
 ```sh
-npm test:coverage
+npm run test:coverage
 ```
 
 test:coverage gives a test coverage report.
