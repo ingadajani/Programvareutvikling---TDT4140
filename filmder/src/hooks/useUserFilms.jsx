@@ -1,102 +1,71 @@
 import { useEffect, useState } from "react";
 import { arrayUnion, doc, getDoc, updateDoc } from "firebase/firestore";
-import { firestore } from "../firebase/firebase"; 
+import { firestore } from "../firebase/firebase";
 
-export const useUserFilms = (userId) => {
-  const [likedFilms, setLikedFilms] = useState([]);
-  const [dislikedFilms, setDislikedFilms] = useState([]);
+const useUserFilms = (userId) => {
+  const [likedFilmIds, setLikedFilmIds] = useState([]);
+  const [dislikedFilmIds, setDislikedFilmIds] = useState([]);
 
   useEffect(() => {
-    const fetchLikedFilms = async () => {
-      try{
+    let isMounted = true; // Prevent updating state on unmounted component
+
+    const fetchUserFilms = async () => {
+      try {
         const userDocRef = doc(firestore, "users", userId);
         const docSnap = await getDoc(userDocRef);
-  
-        if (docSnap.exists()) {
+
+        if (docSnap.exists() && isMounted) {
           const userData = docSnap.data();
-          setLikedFilms(userData.likes || []);
-        } else {
-          console.log("No such document!");
+          setLikedFilmIds(userData.likes || []);
+          setDislikedFilmIds(userData.dislikes || []);
         }
       } catch (error) {
-        console.error('Error:', error);
+        console.error("Error fetching user films:", error);
       }
-
     };
 
-    const fetchDislikedFilms = async () => {
-      try{
-        const userDocRef = doc(firestore, "users", userId);
-        const docSnap = await getDoc(userDocRef);
-  
-        if (docSnap.exists()) {
-          const userData = docSnap.data();
-          setDislikedFilms(userData.dislikes || []);
-        } else {
-          console.log("No such document!");
-        }
-      } catch (error) {
-        console.error('Error:', error);
-      }
+    fetchUserFilms();
 
+    return () => {
+      isMounted = false;
     };
-
-    fetchLikedFilms();
-    fetchDislikedFilms();
   }, [userId]);
 
-  const updateLikedFilms = async (newLikedFilms) => {
+  const updateFilmIds = async (type, newIds) => {
     const docRef = doc(firestore, "users", userId);
     try {
-      await updateDoc(docRef, { likes: newLikedFilms });
-      setLikedFilms(newLikedFilms);
+      await updateDoc(docRef, { [type]: newIds });
+
+      if (type === "likes") setLikedFilmIds(newIds);
+      else setDislikedFilmIds(newIds);
     } catch (error) {
-      console.error("Could not set liked films: ", error);
+      console.error(`Could not update ${type}:`, error);
     }
   };
 
-  const addNewLike = async (likedFilmId) => {
-    const docRef = doc(firestore, "users", userId);
-    try {
-      await updateDoc(docRef, {
-        likes: arrayUnion(likedFilmId)
-      });
-      setLikedFilms((prevLikes) => [...prevLikes, likedFilmId]);
-    } catch (error) {
-      console.error("Could not add new like: ", error);
-    }
-  };
-
-  const updateDislikedFilms = async (newDislikedFilms) => {
-    const docRef = doc(firestore, "users", userId);
-    try {
-      await updateDoc(docRef, { dislikes: newDislikedFilms });
-      setDislikedFilms(newDislikedFilms);
-    } catch (error) {
-      console.error("Could not set disliked films: ", error);
-    }
-  };
-
-  const addNewDislike = async (dislikedFilmId) => {
+  const addFilmId = async (type, filmId) => {
     const docRef = doc(firestore, "users", userId);
     try {
       await updateDoc(docRef, {
-        dislikes: arrayUnion(dislikedFilmId)
+        [type]: arrayUnion(filmId),
       });
-      setDislikedFilms((prevDislikes) => [...prevDislikes, dislikedFilmId]);
+
+      // No manual state update needed as Firestore ensures uniqueness
+      if (type === "likes") setLikedFilmIds((prev) => [...prev, filmId]);
+      else setDislikedFilmIds((prev) => [...prev, filmId]);
     } catch (error) {
-      console.error("Could not add new dislike: ", error);
+      console.error(`Could not add new ${type}:`, error);
     }
   };
 
-  return [
-    likedFilms,
-    dislikedFilms,
-    updateLikedFilms,
-    addNewLike,
-    updateDislikedFilms,
-    addNewDislike
-  ];
+  return {
+    likedFilmIds,
+    dislikedFilmIds,
+    updateLikedFilmIds: (ids) => updateFilmIds("likes", ids),
+    addNewLikeId: (id) => addFilmId("likes", id),
+    updateDislikedFilmIds: (ids) => updateFilmIds("dislikes", ids),
+    addNewDislikeId: (id) => addFilmId("dislikes", id),
+  };
 };
 
 export default useUserFilms;
