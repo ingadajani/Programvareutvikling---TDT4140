@@ -110,6 +110,8 @@ const useLearnFilms = () => {
     }
 
     const logreg = new LogisticRegression({ numSteps: 1000, learningRate: 5e-2 });
+
+
     if (sample_size > 0) {
       logreg.train(X_data_matrix, Y);
       const finalResults = logreg.predict(Xtest);
@@ -121,8 +123,9 @@ const useLearnFilms = () => {
           ...movie,
           score: finalResults[index],
         }))
-        .filter((movie) => movie.score >= 0.5)
+        .filter((movie) => movie.score >= 0)
         .sort((a, b) => b.score - a.score);
+      console.log(finalResults);
 
       setRecommendedMovies(recommended);
     } else {
