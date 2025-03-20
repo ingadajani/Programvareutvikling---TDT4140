@@ -1,7 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { getFirestore, collection, query, where, getDocs, limit, getDocsFromCache } from 'firebase/firestore';
 
-
 const shuffleArray = (array) => {
   const shuffledArray = [...array];
   for (let i = shuffledArray.length - 1; i > 0; i--) {
@@ -19,8 +18,9 @@ const useMovies = (userGenres) => {
   const handleMovieData = useCallback((snapshot) => {
     const movieList = snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
     const shuffledMovies = shuffleArray(movieList);
-    const filteredMovies = shuffledMovies.filter((movie) => !previousMovieIds.includes(movie.id));
-    const finalMovies = filteredMovies.length >= 8 ? filteredMovies.slice(0, 8) : shuffledMovies.slice(0, 8);
+    const visibleMovies = shuffledMovies.filter((movie) => movie.visible !== false);
+    const filteredMovies = visibleMovies.filter((movie) => !previousMovieIds.includes(movie.id));
+    const finalMovies = filteredMovies.length >= 8 ? filteredMovies.slice(0, 8) : visibleMovies.slice(0, 8);
     localStorage.setItem('cachedMovies', JSON.stringify(finalMovies));
     setMovies(finalMovies);
     setPreviousMovieIds(finalMovies.map((movie) => movie.id));
